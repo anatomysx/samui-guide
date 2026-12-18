@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Samui Guide">
+<title>Samui Guide</title>
+<style>
+  :root {
+    --navy: #0b2a3c; --navy2: #123f57; --teal: #0e7c86; --sky: #1fa2c9;
+    --coral: #ff7a59; --sand: #f2c98a; --ink: #173246; --muted: #6b7c88; --bg: #f4f7f9;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; overflow: hidden; background: var(--navy); }
+  body {
+    font-family: -apple-system, "Sukhumvit Set", "Thonburi", "Noto Sans Thai", "Loma", sans-serif;
+    color: var(--ink); -webkit-user-select: none; user-select: none; touch-action: manipulation;
+  }
+  button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+  .screen { position: fixed; inset: 0; display: none; }
+  .screen.on { display: flex; }
+
+  /* ---------- หน้าเริ่มระบบ (เจ้าหน้าที่แตะครั้งเดียว) ---------- */
+  #boot { background: var(--navy); color: #fff; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; padding: 40px; }
+  #boot h1 { font-size: 40px; }
+  #boot p { font-size: 20px; opacity: .8; max-width: 640px; line-height: 1.5; }
+  #boot button { margin-top: 12px; background: var(--coral); color: #fff; font-size: 28px; padding: 18px 56px; border-radius: 50px; }
+
+  /* ---------- หน้าพัก ---------- */
+  #attract {
+    background: linear-gradient(180deg, var(--navy) 0%, var(--teal) 58%, var(--sand) 100%);
+    color: #fff; flex-direction: column; align-items: center; justify-content: center; text-align: center; overflow: hidden;
+  }
+  .sun { position: absolute; top: 9%; right: 12%; width: 13vmin; height: 13vmin; border-radius: 50%; background: radial-gradient(#ffd27a, #ff8a3d); animation: float 6s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(-14px); } }
+  .wave { position: absolute; left: -10%; right: -10%; height: 22vh; bottom: -6vh; border-radius: 50%; background: rgba(255,255,255,.18); animation: wave 7s ease-in-out infinite; }
+  .wave.w2 { bottom: -11vh; background: rgba(255,255,255,.12); animation-delay: -3s; }
+  @keyframes wave { 50% { transform: translateX(4%) translateY(-8px); } }
+  #attract h1 { font-size: clamp(40px, 7vmin, 76px); line-height: 1.25; position: relative; }
+  #attract h2 { font-size: clamp(24px, 4vmin, 38px); font-weight: 400; opacity: .92; margin-top: 6px; position: relative; }
+  .bubble {
+    position: relative; margin-top: 40px; background: #fff; color: var(--navy); padding: 20px 40px; border-radius: 40px;
+    font-size: clamp(22px, 3.4vmin, 32px); box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    transform: scale(.6); opacity: 0; transition: transform .35s cubic-bezier(.3,1.6,.5,1), opacity .25s;
+  }
+  .bubble.show { transform: scale(1); opacity: 1; }
+  .tapcta { position: relative; margin-top: 36px; font-size: clamp(22px, 3.4vmin, 30px); border: 3px solid #fff; border-radius: 50px; padding: 14px 44px; animation: pulse 2.2s ease-in-out infinite; }
+  @keyframes pulse { 50% { transform: scale(1.06); background: rgba(255,255,255,.15); } }
+  .camdot { position: absolute; top: 20px; left: 24px; font-size: 16px; background: rgba(0,0,0,.3); padding: 6px 14px; border-radius: 20px; display: none; }
+  .camdot.on { display: block; }
+
+  /* ---------- แถบบน ---------- */
+  .top { height: 84px; flex: none; background: var(--navy); color: #fff; display: flex; align-items: center; padding: 0 24px; gap: 16px; }
+  .logo { font-size: 28px; font-weight: 700; display: flex; align-items: center; gap: 10px; padding: 10px 6px; }
+  .spacer { flex: 1; }
+  .lang { display: flex; background: var(--navy2); border-radius: 30px; padding: 5px; }
+  .lang button { padding: 10px 24px; border-radius: 24px; font-size: 20px; color: #cfe3ec; }
+  .lang button.on { background: var(--coral); color: #fff; }
+  .homebtn { font-size: 20px; padding: 10px 20px; border-radius: 24px; background: var(--navy2); }
+
+  /* ---------- หน้าหลัก ---------- */
+  #home { flex-direction: column; background: var(--bg); }
+  .body { flex: 1; display: flex; min-height: 0; }
+  .side { width: 270px; flex: none; background: #fff; padding: 18px 14px; display: flex; flex-direction: column; gap: 10px; border-right: 1px solid #e3e8ec; }
+  .cat { font-size: 21px; padding: 18px 16px; border-radius: 16px; display: flex; gap: 12px; align-items: center; text-align: left; transition: background .15s; }
+  .cat:active { transform: scale(.97); }
+  .cat.on { background: var(--sky); color: #fff; }
+  .cat .n { margin-left: auto; font-size: 16px; opacity: .65; }
+  .grid { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 22px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-content: start; }
+  .card { background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 3px 12px rgba(0,0,0,.08); text-align: left; transition: transform .12s; animation: rise .35s both; }
+  .card:active { transform: scale(.97); }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+  .card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: #d8e6ec; }
+  .card b { display: block; font-size: 21px; padding: 12px 14px 2px; }
+  .card small { display: block; font-size: 16px; color: var(--muted); padding: 0 14px 14px; }
+
+  /* ---------- หน้ารายละเอียด ---------- */
+  #detail { flex-direction: column; background: var(--bg); }
+  .det { flex: 1; display: flex; min-height: 0; }
+  .dimg { width: 44%; flex: none; position: relative; background: #d8e6ec; }
+  .dimg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .dtxt { flex: 1; padding: 30px 36px; overflow-y: auto; display: flex; flex-direction: column; }
+  .chip { align-self: flex-start; background: #e3f4f9; color: #147a99; font-size: 18px; padding: 6px 16px; border-radius: 20px; }
+  .dtxt h1 { font-size: 40px; line-height: 1.25; margin: 12px 0 4px; }
+  .area { font-size: 19px; color: var(--muted); }
+  .desc { font-size: 22px; line-height: 1.6; margin-top: 16px; }
+  .row { display: flex; gap: 14px; margin-top: 18px; }
+  .box { flex: 1; background: #fff; border-radius: 14px; padding: 14px 16px; font-size: 19px; line-height: 1.45; }
+  .box b { display: block; font-size: 15px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+  .qr { display: flex; align-items: center; gap: 18px; margin-top: 18px; background: #fff; border-radius: 14px; padding: 14px 16px; }
+  .qr .code { width: 132px; height: 132px; flex: none; }
+  .qr .code img, .qr .code svg { width: 100%; height: 100%; display: block; }
+  .qr p { font-size: 19px; line-height: 1.45; }
+  .qr p b { display: block; font-size: 21px; }
+  .back { align-self: flex-start; margin-top: 20px; font-size: 21px; padding: 14px 30px; border-radius: 30px; background: var(--navy); color: #fff; }
+
+  /* ---------- PIN และตั้งค่า ---------- */
+  .modal { position: fixed; inset: 0; background: rgba(5,20,30,.7); display: none; align-items: center; justify-content: center; z-index: 10; }
+  .modal.on { display: flex; }
+  .pinbox { background: var(--navy); color: #fff; border-radius: 24px; padding: 30px 36px; text-align: center; }
+  .pinbox h3 { font-size: 24px; font-weight: 500; }
+  .dots { font-size: 34px; letter-spacing: 14px; margin: 16px 0 18px; min-height: 44px; }
+  .dots.bad { color: var(--coral); animation: shake .3s; }
+  @keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+  .keys { display: grid; grid-template-columns: repeat(3, 76px); gap: 12px; }
+  .keys button { height: 76px; border-radius: 50%; background: var(--navy2); font-size: 28px; }
+  .keys button:active { background: var(--sky); }
+  .keys .sm { font-size: 18px; }
+
+  #settings { flex-direction: column; background: var(--bg); }
+  .opts { flex: 1; overflow-y: auto; padding: 22px 30px; display: flex; flex-direction: column; gap: 12px; max-width: 900px; width: 100%; margin: 0 auto; }
+  .opt { display: flex; align-items: center; justify-content: space-between; gap: 20px; background: #fff; border-radius: 14px; padding: 16px 20px; font-size: 20px; }
+  .opt small { display: block; font-size: 15px; color: var(--muted); margin-top: 2px; }
+  .opt select, .opt input[type=text] { font: inherit; font-size: 19px; padding: 8px 12px; border: 1px solid #cdd8de; border-radius: 10px; background: #fff; color: var(--ink); }
+  .opt input[type=range] { width: 260px; }
+  .tg { width: 64px; height: 36px; border-radius: 20px; background: #c9d3d9; position: relative; flex: none; transition: background .2s; }
+  .tg::after { content: ""; position: absolute; left: 4px; top: 4px; width: 28px; height: 28px; border-radius: 50%; background: #fff; transition: left .2s; }
+  .tg.on { background: #2bb39a; }
+  .tg.on::after { left: 32px; }
+  .camtest { background: #24323b; color: #9fe3c9; border-radius: 14px; padding: 16px 20px; font-size: 18px; display: flex; align-items: center; gap: 16px; }
+  .camtest video { width: 160px; height: 120px; object-fit: cover; border-radius: 10px; transform: scaleX(-1); background: #000; }
+  .meter { flex: 1; height: 14px; border-radius: 7px; background: #3a4a55; position: relative; overflow: hidden; }
+  .meter i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #2bb39a; }
+  .meter u { position: absolute; top: -2px; bottom: -2px; width: 3px; background: var(--coral); }
+  .savebtn { align-self: flex-end; font-size: 20px; padding: 14px 34px; border-radius: 30px; background: var(--coral); color: #fff; }
+
+  @media (orientation: portrait) {
+    .body { flex-direction: column; }
+    .side { width: auto; flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid #e3e8ec; }
+    .cat { white-space: nowrap; }
+    .cat .n { display: none; }
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .det { flex-direction: column; }
+    .dimg { width: auto; height: 36%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 1) เริ่มระบบ: ต้องมีคนแตะ 1 ครั้งหลังเปิด iPad เพราะ iPad ไม่ให้เว็บเปิดกล้อง (และเสียงในอนาคต) เอง -->
+<section id="boot" class="screen on">
+  <h1>🌴 Samui Guide</h1>
+  <p>เจ้าหน้าที่: แตะปุ่มด้านล่าง 1 ครั้งเพื่อเปิดระบบตู้ และอนุญาตให้ใช้กล้องเมื่อ iPad ถาม</p>
+  <button id="bootBtn">เริ่มระบบตู้</button>
+</section>
+
+<!-- 2) หน้าพัก -->
+<section id="attract" class="screen">
+  <div class="sun"></div><div class="wave"></div><div class="wave w2"></div>
+  <div class="camdot" id="camdot">● กล้องตรวจจับทำงาน</div>
+  <h1 data-t="welcome1"></h1>
+  <h2 data-t="welcome2"></h2>
+  <div class="bubble" id="bubble"></div>
+  <div class="tapcta" data-t="tap"></div>
+</section>
+
+<!-- 3) หน้าหลัก -->
+<section id="home" class="screen">
+  <header class="top">
+    <div class="logo" data-hold>🌴 Samui Guide</div>
+    <div class="spacer"></div>
+    <div class="lang"><button data-lang="th">ไทย</button><button data-lang="en">EN</button></div>
+  </header>
+  <div class="body">
+    <nav class="side" id="cats"></nav>
+    <main class="grid" id="grid"></main>
+  </div>
+</section>
+
+<!-- 4) หน้ารายละเอียด -->
+<section id="detail" class="screen">
+  <header class="top">
+    <div class="logo" data-hold>🌴 Samui Guide</div>
+    <div class="spacer"></div>
+    <div class="lang"><button data-lang="th">ไทย</button><button data-lang="en">EN</button></div>
+  </header>
+  <div class="det">
+    <div class="dimg"><img id="dImg" alt=""></div>
+    <div class="dtxt">
+      <span class="chip" id="dChip"></span>
+      <h1 id="dName"></h1>
+      <div class="area" id="dArea"></div>
+      <p class="desc" id="dDesc"></p>
+      <div class="row">
+        <div class="box"><b data-t="best"></b><span id="dBest"></span></div>
+        <div class="box"><b data-t="tip"></b><span id="dTip"></span></div>
+      </div>
+      <div class="qr">
+        <div class="code" id="dQr"></div>
+        <p><b data-t="qrTitle"></b><span data-t="qrText"></span></p>
+      </div>
+      <button class="back" id="backBtn" data-t="back"></button>
+    </div>
+  </div>
+</section>
+
+<!-- 5) หน้าตั้งค่า -->
+<section id="settings" class="screen">
+  <header class="top">
+    <div class="logo">⚙️ ตั้งค่าตู้ (เจ้าหน้าที่)</div>
+    <div class="spacer"></div>
+    <button class="homebtn" id="closeSet">ปิด ✕</button>
+  </header>
+  <div class="opts">
+    <div class="opt"><div>ภาษาเริ่มต้น<small>ภาษาที่ใช้ทุกครั้งที่กลับหน้าพัก</small></div>
+      <select id="sLang"><option value="th">ไทย</option><option value="en">English</option></select></div>
+    <div class="opt"><div>ทักทายเมื่อมีคนผ่าน<small>ใช้กล้องหน้าจับการเคลื่อนไหว</small></div>
+      <button class="tg" id="sGreet"></button></div>
+    <div class="opt"><div>ความไวกล้อง<small>มากขึ้น = ทักง่ายขึ้น</small></div>
+      <input type="range" id="sSens" min="1" max="10" step="1"></div>
+    <div class="opt"><div>ทักซ้ำได้ทุก</div>
+      <select id="sCool"><option value="10">10 วินาที</option><option value="20">20 วินาที</option><option value="30">30 วินาที</option><option value="60">1 นาที</option><option value="120">2 นาที</option></select></div>
+    <div class="opt"><div>กลับหน้าพักเมื่อไม่มีคนใช้</div>
+      <select id="sIdle"><option value="30">30 วินาที</option><option value="60">1 นาที</option><option value="90">1 นาที 30 วินาที</option><option value="120">2 นาที</option></select></div>
+    <div class="opt"><div>ข้อความทักทาย (ไทย)</div><input type="text" id="sMsgTh" size="30"></div>
+    <div class="opt"><div>ข้อความทักทาย (อังกฤษ)</div><input type="text" id="sMsgEn" size="30"></div>
+    <div class="opt"><div>เปลี่ยนรหัส PIN<small>ตัวเลข 4 หลัก เว้นว่างไว้ถ้าไม่เปลี่ยน</small></div>
+      <input type="text" id="sPin" inputmode="numeric" maxlength="4" size="6"></div>
+    <div class="camtest">
+      <video id="camPreview" playsinline muted></video>
+      <div style="flex:1">
+        <div id="camStatus">ทดสอบกล้อง: เดินผ่านหน้าตู้ แถบสีเขียวต้องเลยเส้นสีส้มถึงจะทักทาย</div>
+        <div class="meter" style="margin-top:12px"><i id="meterFill"></i><u id="meterLine"></u></div>
+      </div>
+    </div>
+    <button class="savebtn" id="saveSet">บันทึก</button>
+  </div>
+</section>
+
+<!-- กล่องใส่ PIN -->
+<div class="modal" id="pinModal">
+  <div class="pinbox">
+    <h3>ใส่รหัส PIN</h3>
+    <div class="dots" id="pinDots">○ ○ ○ ○</div>
+    <div class="keys" id="pinKeys"></div>
+  </div>
+</div>
+
+<video id="cam" playsinline muted style="display:none"></video>
+<canvas id="camCanvas" width="64" height="48" style="display:none"></canvas>
+
+<script src="qrcode.js"></script>
+<script src="data.js"></script>
+<script>
+"use strict";
+
+// ---------- ข้อความหน้าจอ 2 ภาษา ----------
+const TEXT = {
+  th: { welcome1: "ยินดีต้อนรับสู่เกาะสมุย", welcome2: "Welcome to Koh Samui", tap: "👆 แตะเพื่อเริ่ม · Tap to start",
+        best: "ช่วงเวลาที่เหมาะ", tip: "คำแนะนำ", back: "← ย้อนกลับ", places: "แห่ง",
+        qrTitle: "📱 สแกนเปิดแผนที่", qrText: "ใช้กล้องมือถือสแกน QR นี้ เพื่อนำทางไปยังสถานที่ด้วย Google Maps" },
+  en: { welcome1: "Welcome to Koh Samui", welcome2: "ยินดีต้อนรับสู่เกาะสมุย", tap: "👆 Tap to start · แตะเพื่อเริ่ม",
+        best: "Best time to visit", tip: "Tip", back: "← Back", places: "places",
+        qrTitle: "📱 Scan for directions", qrText: "Scan this QR code with your phone camera to open the route in Google Maps." },
+};
+
+// ---------- ค่าตั้งค่า (เก็บไว้ในเครื่อง iPad) ----------
+const DEFAULTS = { lang: "th", greet: true, sens: 5, cool: 30, idle: 60, pin: "1234",
+  msgTh: "สวัสดีค่ะ ยินดีต้อนรับสู่เกาะสมุย", msgEn: "Hello! Welcome to Koh Samui" };
+const STORE_KEY = "samuiKioskSettings";
+let settings = loadSettings();
+
+function loadSettings() {
+  try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(STORE_KEY) || "{}") }; }
+  catch { return { ...DEFAULTS }; }
+}
+function saveSettings() { localStorage.setItem(STORE_KEY, JSON.stringify(settings)); }
+
+let lang = settings.lang;
+let currentCat = "featured";
+let currentPlace = null;
+const $ = (id) => document.getElementById(id);
+
+// ---------- สลับหน้าจอ ----------
+let screen = "boot";
+function show(name) {
+  document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("on", s.id === name));
+  screen = name;
+  resetIdle();
+}
+
+// ---------- ภาษา ----------
+function applyText() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = TEXT[lang][el.dataset.t]; });
+  document.querySelectorAll("[data-lang]").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
+}
+function setLang(l) {
+  lang = l;
+  applyText();
+  renderCats();
+  renderGrid();
+  if (screen === "detail" && currentPlace) renderDetail(currentPlace);
+}
+document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
+
+// ---------- หน้าหลัก ----------
+function placesIn(catId) { return PLACES.filter((p) => p.cats.includes(catId)); }
+
+function renderCats() {
+  $("cats").innerHTML = "";
+  CATEGORIES.forEach((c) => {
+    const b = document.createElement("button");
+    b.className = "cat" + (c.id === currentCat ? " on" : "");
+    b.innerHTML = `<span>${c.icon}</span><span></span><span class="n"></span>`;
+    b.children[1].textContent = c[lang];
+    b.children[2].textContent = placesIn(c.id).length;
+    b.addEventListener("click", () => { currentCat = c.id; renderCats(); renderGrid(); });
+    $("cats").appendChild(b);
+  });
+}
+
+function renderGrid() {
+  const grid = $("grid");
+  grid.innerHTML = "";
+  placesIn(currentCat).forEach((p, i) => {
+    const b = document.createElement("button");
+    b.className = "card";
+    b.style.animationDelay = (i * 40) + "ms";
+    b.innerHTML = `<img alt="" loading="lazy"><b></b><small></small>`;
+    b.querySelector("img").src = p.img;
+    b.querySelector("b").textContent = p[lang].name;
+    b.querySelector("small").textContent = p[lang].area;
+    b.addEventListener("click", () => openPlace(p));
+    grid.appendChild(b);
+  });
+  grid.scrollTop = 0;
+}
+
+// ---------- หน้ารายละเอียด ----------
+function mapUrl(p) {
+  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.map);
+}
+function renderDetail(p) {
+  const t = p[lang];
+  const cat = CATEGORIES.find((c) => c.id === p.cats[0]);
+  $("dImg").src = p.img;
+  $("dChip").textContent = `${cat.icon} ${cat[lang]}`;
+  $("dName").textContent = t.name;
+  $("dArea").textContent = "📍 " + t.area;
+  $("dDesc").textContent = t.desc;
+  $("dBest").textContent = t.best;
+  $("dTip").textContent = t.tip;
+  const qr = qrcode(0, "M");
+  qr.addData(mapUrl(p));
+  qr.make();
+  $("dQr").innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+}
+function openPlace(p) {
+  currentPlace = p;
+  renderDetail(p);
+  show("detail");
+}
+$("backBtn").addEventListener("click", () => show("home"));
+
+// ---------- กลับหน้าพักเมื่อไม่มีคนใช้ ----------
+let idleTimer = null;
+function resetIdle() {
+  clearTimeout(idleTimer);
+  if (screen === "home" || screen === "detail") {
+    idleTimer = setTimeout(goAttract, settings.idle * 1000);
+  }
+}
+function goAttract() {
+  lang = settings.lang;
+  currentCat = "featured";
+  applyText();
+  renderCats();
+  renderGrid();
+  show("attract");
+}
+document.addEventListener("pointerdown", resetIdle, true);
+
+$("attract").addEventListener("click", () => { hideBubble(); show("home"); });
+
+// ---------- กล้องจับคนผ่าน (ประมวลผลในเครื่อง ไม่บันทึกภาพ) ----------
+let camStream = null;
+let prevFrame = null;
+let hitStreak = 0;
+let lastGreet = 0;
+let motionLevel = 0;
+
+function motionThreshold() {
+  // ความไว 1 = ต้องขยับเยอะ, 10 = ขยับนิดเดียวก็ทัก
+  return 0.16 - (settings.sens - 1) * 0.015;
+}
+
+async function startCamera() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return false;
+  try {
+    camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: 320, height: 240 }, audio: false });
+    const v = $("cam");
+    v.srcObject = camStream;
+    await v.play();
+    $("camdot").classList.add("on");
+    setInterval(checkMotion, 200);
+    return true;
+  } catch (e) {
+    console.warn("camera unavailable", e);
+    return false;
+  }
+}
+
+function checkMotion() {
+  const v = $("cam");
+  if (!v.videoWidth) return;
+  const c = $("camCanvas");
+  const ctx = c.getContext("2d", { willReadFrequently: true });
+  ctx.drawImage(v, 0, 0, c.width, c.height);
+  const px = ctx.getImageData(0, 0, c.width, c.height).data;
+  const n = c.width * c.height;
+  const gray = new Float32Array(n);
+  let mean = 0;
+  for (let i = 0; i < n; i++) {
+    const g = px[i * 4] * 0.3 + px[i * 4 + 1] * 0.59 + px[i * 4 + 2] * 0.11;
+    gray[i] = g; mean += g;
+  }
+  mean /= n;
+  if (prevFrame) {
+    // หักค่าความสว่างรวมออก กันกล้องปรับแสงเองแล้วนึกว่ามีคน
+    let changed = 0;
+    for (let i = 0; i < n; i++) {
+      if (Math.abs((gray[i] - mean) - (prevFrame.gray[i] - prevFrame.mean)) > 28) changed++;
+    }
+    motionLevel = changed / n;
+  }
+  prevFrame = { gray, mean };
+  updateMeter();
+
+  if (motionLevel > motionThreshold()) hitStreak++; else hitStreak = 0;
+  if (hitStreak >= 3) { hitStreak = 0; onPersonDetected(); }
+}
+
+function onPersonDetected() {
+  if (!settings.greet || screen !== "attract") return;
+  const now = Date.now();
+  if (now - lastGreet < settings.cool * 1000) return;
+  lastGreet = now;
+  showBubble();
+  // จุดนี้จะใส่เสียงทักทายในเวอร์ชันถัดไป
+}
+
+let bubbleTimer = null;
+function showBubble() {
+  const b = $("bubble");
+  b.textContent = `👋 ${settings.msgTh} · ${settings.msgEn}`;
+  b.classList.add("show");
+  clearTimeout(bubbleTimer);
+  bubbleTimer = setTimeout(hideBubble, 6000);
+}
+function hideBubble() { $("bubble").classList.remove("show"); }
+
+function updateMeter() {
+  if (screen !== "settings") return;
+  const scale = 0.25; // แถบเต็ม = มีการเปลี่ยนแปลง 25% ของภาพ
+  $("meterFill").style.width = Math.min(100, motionLevel / scale * 100) + "%";
+  $("meterLine").style.left = Math.min(100, motionThreshold() / scale * 100) + "%";
+}
+
+// ---------- กันจอดับ (ถ้า iPad รองรับ) ----------
+async function keepAwake() {
+  try { if ("wakeLock" in navigator) await navigator.wakeLock.request("screen"); } catch { /* ไม่รองรับก็ข้าม */ }
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") keepAwake(); });
+
+// ---------- เริ่มระบบ ----------
+$("bootBtn").addEventListener("click", async () => {
+  keepAwake();
+  await startCamera();
+  goAttract();
+});
+
+// ---------- เข้าหน้าตั้งค่า: กดค้างที่โลโก้ 3 วินาที แล้วใส่ PIN ----------
+document.querySelectorAll("[data-hold]").forEach((el) => {
+  let t = null;
+  el.addEventListener("pointerdown", () => { t = setTimeout(openPin, 3000); });
+  ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => el.addEventListener(ev, () => clearTimeout(t)));
+});
+
+let pinEntry = "";
+function openPin() { pinEntry = ""; drawPin(); $("pinModal").classList.add("on"); }
+function closePin() { $("pinModal").classList.remove("on"); }
+function drawPin(bad) {
+  const d = $("pinDots");
+  d.textContent = [0, 1, 2, 3].map((i) => (i < pinEntry.length ? "●" : "○")).join(" ");
+  d.classList.toggle("bad", !!bad);
+}
+["1", "2", "3", "4", "5", "6", "7", "8", "9", "ยกเลิก", "0", "ลบ"].forEach((k) => {
+  const b = document.createElement("button");
+  b.textContent = k;
+  if (k.length > 1) b.className = "sm";
+  b.addEventListener("click", () => {
+    if (k === "ยกเลิก") return closePin();
+    if (k === "ลบ") { pinEntry = pinEntry.slice(0, -1); return drawPin(); }
+    if (pinEntry.length >= 4) return;
+    pinEntry += k;
+    drawPin();
+    if (pinEntry.length === 4) {
+      if (pinEntry === settings.pin) { closePin(); openSettings(); }
+      else { pinEntry = ""; setTimeout(() => drawPin(true), 120); }
+    }
+  });
+  $("pinKeys").appendChild(b);
+});
+
+function openSettings() {
+  $("sLang").value = settings.lang;
+  $("sGreet").classList.toggle("on", settings.greet);
+  $("sSens").value = settings.sens;
+  $("sCool").value = String(settings.cool);
+  $("sIdle").value = String(settings.idle);
+  $("sMsgTh").value = settings.msgTh;
+  $("sMsgEn").value = settings.msgEn;
+  $("sPin").value = "";
+  const pv = $("camPreview");
+  if (camStream) { pv.srcObject = camStream; pv.play().catch(() => {}); }
+  else $("camStatus").textContent = "กล้องยังไม่ทำงาน: ตรวจว่าอนุญาตกล้องให้เว็บนี้แล้ว และเปิดผ่าน https";
+  clearTimeout(idleTimer);
+  show("settings");
+  clearTimeout(idleTimer); // หน้าตั้งค่าไม่เด้งกลับเอง
+}
+$("sGreet").addEventListener("click", (e) => e.currentTarget.classList.toggle("on"));
+$("sSens").addEventListener("input", (e) => { settings.sens = Number(e.target.value); updateMeter(); });
+$("saveSet").addEventListener("click", () => {
+  const pin = $("sPin").value.trim();
+  if (pin && !/^\d{4}$/.test(pin)) { alertBox("รหัส PIN ต้องเป็นตัวเลข 4 หลัก"); return; }
+  settings = {
+    ...settings,
+    lang: $("sLang").value,
+    greet: $("sGreet").classList.contains("on"),
+    sens: Number($("sSens").value),
+    cool: Number($("sCool").value),
+    idle: Number($("sIdle").value),
+    msgTh: $("sMsgTh").value.trim() || DEFAULTS.msgTh,
+    msgEn: $("sMsgEn").value.trim() || DEFAULTS.msgEn,
+    pin: pin || settings.pin,
+  };
+  saveSettings();
+  goAttract();
+});
+$("closeSet").addEventListener("click", () => { settings = loadSettings(); goAttract(); });
+
+function alertBox(msg) {
+  const s = $("camStatus");
+  s.textContent = "⚠ " + msg;
+  s.style.color = "#ffb199";
+}
+
+// กันการซูมด้วยการแตะสองครั้ง และเมนูกดค้าง
+document.addEventListener("dblclick", (e) => e.preventDefault());
+document.addEventListener("contextmenu", (e) => e.preventDefault());
+
+applyText();
+renderCats();
+renderGrid();
+</script>
+</body>
+</html>
