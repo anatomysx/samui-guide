@@ -256,17 +256,29 @@
   .mapwrap { position: relative; z-index: 1; flex: 1; min-height: 0; display: flex; gap: 16px; padding: 14px 20px 16px; }
   .mapcard { position: relative; flex: 1; border-radius: var(--r-lg); overflow: hidden;
     background: radial-gradient(ellipse at 50% 45%, #4fc6ef 0%, #1a8fd3 55%, #0d63ad 100%); box-shadow: var(--sh-2), inset 0 0 80px rgba(4,30,70,.35); border: 1px solid rgba(255,255,255,.4); }
-  .mapcard svg.land { position: absolute; inset: 8% 10% 10% 12%; width: 78%; height: 82%; overflow: visible; filter: drop-shadow(0 18px 18px rgba(4,30,70,.45)); }
-  .pins { position: absolute; inset: 8% 10% 10% 12%; }
-  .pin { position: absolute; transform: translate(-50%, -100%); animation: drop .55s cubic-bezier(.2,1.3,.4,1) backwards; animation-delay: var(--d, 0s); }
-  .pin .body { width: 38px; height: 38px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #fff; display: flex; align-items: center; justify-content: center;
+  .terrain { position: absolute; left: 50%; top: 50%; height: 94%; aspect-ratio: 1447 / 1800; transform: translate(-50%, -50%); }
+  .terrain img { display: block; width: 100%; height: 100%; pointer-events: none; user-select: none; }
+  .pins { position: absolute; inset: 0; }
+  .pin { position: absolute; width: 0; height: 0; }
+  .pin .dot { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2.5px solid var(--blue); box-shadow: 0 1px 4px rgba(4,30,70,.5); }
+  .pin .lead { position: absolute; left: 0; top: -1px; height: 2px; border-radius: 2px; background: #fff; transform-origin: 0 50%; box-shadow: 0 1px 3px rgba(4,30,70,.4); }
+  .pin .head { position: absolute; left: 0; top: 0; transform: translate(calc(-50% + var(--dx, 0px)), calc(-100% + var(--dy, 0px) - 6px));
+    animation: drop .55s cubic-bezier(.2,1.3,.4,1) backwards; animation-delay: var(--d, 0s); }
+  .pin .head::before { content: ""; position: absolute; inset: -7px; }
+  .pin .body { width: 34px; height: 34px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #fff; display: flex; align-items: center; justify-content: center;
     box-shadow: 0 6px 12px rgba(4,30,70,.4); transition: background .25s, transform .25s; }
   .pin .body span { transform: rotate(45deg); font-weight: 700; font-size: 15px; color: var(--blue); }
-  .pin::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 16px; height: 6px; margin-left: -8px; border-radius: 50%; background: rgba(4,30,70,.35); filter: blur(2px); }
   .pin.on .body, .pin:active .body { background: var(--coral); transform: rotate(-45deg) scale(1.15); }
   .pin.on .body span { color: #fff; }
-  @keyframes drop { from { opacity: 0; transform: translate(-50%, -220%); } }
-  .mapnote { position: absolute; left: 16px; bottom: 12px; font-size: 13px; color: rgba(255,255,255,.85); }
+  @keyframes drop { from { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), calc(-220% + var(--dy, 0px))); } }
+  .offmaps { position: absolute; inset: 0; pointer-events: none; }
+  .offmap { position: absolute; left: 14px; pointer-events: auto; display: flex; align-items: center; gap: 8px; padding: 7px 14px 7px 9px; border-radius: 999px;
+    background: rgba(255,255,255,.92); box-shadow: 0 6px 14px rgba(4,30,70,.3); font-size: 14px; color: var(--ink); animation: rise .5s ease backwards .5s; }
+  .offmap svg { width: 18px; height: 18px; color: var(--blue); }
+  .offmap em { font-style: normal; width: 24px; height: 24px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+  .offmap small { color: var(--muted); font-size: 12.5px; }
+  .offmap.on { background: var(--coral); color: #fff; } .offmap.on small, .offmap.on svg { color: #fff; }
+  .mapnote { position: absolute; left: 14px; bottom: 12px; z-index: 2; font-size: 13px; color: rgba(255,255,255,.92); padding: 4px 12px; border-radius: 999px; background: rgba(4,30,70,.34); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
   .maplist { width: 320px; flex: none; border-radius: var(--r-lg); padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
   .maplist button { display: flex; align-items: center; gap: 12px; text-align: left; font-size: 16px; padding: 8px 10px; border-radius: 12px; transition: background .2s; }
   .maplist button em { font-style: normal; width: 28px; height: 28px; flex: none; border-radius: 50%; background: rgba(11,116,209,.1); color: var(--blue); font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; }
@@ -496,20 +508,8 @@
   </header>
   <div class="mapwrap">
     <div class="mapcard">
-      <svg class="land" viewBox="0 0 100 100" preserveAspectRatio="none">
-        <defs>
-          <radialGradient id="gLand" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#7ccf72"/><stop offset=".7" stop-color="#4fae5a"/><stop offset="1" stop-color="#3c8f4a"/></radialGradient>
-          <radialGradient id="gHill" cx="45%" cy="35%" r="60%"><stop offset="0" stop-color="#3d9a4f"/><stop offset="1" stop-color="#2c7a3c"/></radialGradient>
-        </defs>
-        <path d="M18 30 C20 14 36 8 52 9 C68 8 86 12 90 26 C95 40 92 58 88 70 C84 84 70 92 54 92 C38 93 22 86 16 72 C10 58 14 44 18 30 Z" fill="none" stroke="rgba(190,240,255,.55)" stroke-width="5"/>
-        <path d="M18 30 C20 14 36 8 52 9 C68 8 86 12 90 26 C95 40 92 58 88 70 C84 84 70 92 54 92 C38 93 22 86 16 72 C10 58 14 44 18 30 Z" fill="#f3dfb0"/>
-        <path d="M20 31 C22 16 37 11 52 12 C67 11 84 15 87 27 C92 40 89 57 85 69 C81 82 69 89 54 89 C39 90 24 84 19 71 C13 58 16 45 20 31 Z" fill="url(#gLand)"/>
-        <path d="M38 40 C44 30 60 32 64 44 C68 56 56 66 47 62 C38 58 34 49 38 40 Z" fill="url(#gHill)"/>
-        <ellipse cx="40" cy="103" rx="7" ry="4" fill="#f3dfb0"/><ellipse cx="40" cy="102.6" rx="6" ry="3.2" fill="url(#gLand)"/>
-        <g><ellipse cx="-2" cy="26" rx="4" ry="3" fill="#f3dfb0"/><ellipse cx="-2" cy="25.7" rx="3.3" ry="2.4" fill="url(#gLand)"/>
-           <ellipse cx="4" cy="34" rx="3" ry="2.4" fill="#f3dfb0"/><ellipse cx="4" cy="33.7" rx="2.4" ry="1.9" fill="url(#gLand)"/></g>
-      </svg>
-      <div class="pins" id="pins"></div>
+      <div class="terrain"><img src="img/map-terrain.webp" alt=""><div class="pins" id="pins"></div></div>
+      <div class="offmaps" id="offmaps"></div>
       <div class="mapnote" data-t="mapNote"></div>
     </div>
     <div class="maplist glass" id="mapList"></div>
@@ -662,7 +662,7 @@ const TEXT = {
         best: "ช่วงเวลาที่เหมาะ", tip: "คำแนะนำ", nophoto: "รอรูปจริง", introAll: "ดูที่เที่ยวทั้งหมด", scan: "สแกนนำทาง", backLong: "ย้อนกลับ", close: "ปิด", replay: "ฟังอีกครั้ง", stop: "หยุดเสียง",
         qrTitle: "สแกนเปิดแผนที่", qrText: "ใช้กล้องมือถือสแกน QR นี้ เพื่อนำทางด้วย Google Maps",
         nav: ["หน้าหลัก", "แผนที่", "กิจกรรม", "ข้อมูลเกาะ", "ตั้งค่า"],
-        credits: "เครดิตภาพ", photoBy: "ภาพโดย", mapTitle: "แผนที่เกาะสมุย", mapNote: "ภาพประกอบ ตำแหน่งโดยประมาณ · แตะหมุดเพื่อดูรายละเอียด", infoTitle: "ข้อมูลเกาะสมุย" },
+        credits: "เครดิตภาพ", photoBy: "ภาพโดย", mapTitle: "แผนที่เกาะสมุย", mapNote: "ภูมิประเทศจริงจากข้อมูลความสูง Copernicus DEM · แตะหมุดเพื่อดูรายละเอียด", offmapKm: "ห่างไปราว {km} กม.", mapCredit: "แผนที่ภูมิประเทศ", infoTitle: "ข้อมูลเกาะสมุย" },
   en: { tap: "Tap to begin", kicker: "TRAVEL EXPERIENCE GATEWAY", heroTitle: "Koh Samui", heroSub: "Tap the screen to explore places and things to do.",
         pickCat: "Choose a category", featured: "Recommended", see: "View details", back: "Back",
         hello: "Hello! I'm Samui Gateway", helloLine: "Where would you like to go? Pick a category.",
@@ -670,7 +670,7 @@ const TEXT = {
         best: "Best time to visit", tip: "Tip", nophoto: "Photo coming", introAll: "Explore all places", scan: "Scan for directions", backLong: "Back", close: "Close", replay: "Listen again", stop: "Stop",
         qrTitle: "Scan for directions", qrText: "Scan this QR code with your phone camera to open the route in Google Maps.",
         nav: ["Home", "Map", "Activities", "About", "Settings"],
-        credits: "Photo credits", photoBy: "Photo by", mapTitle: "Koh Samui Map", mapNote: "Illustration, approximate locations · Tap a pin for details", infoTitle: "About Koh Samui" },
+        credits: "Photo credits", photoBy: "Photo by", mapTitle: "Koh Samui Map", mapNote: "Real terrain from Copernicus DEM elevation data · Tap a pin for details", offmapKm: "about {km} km away", mapCredit: "Terrain map", infoTitle: "About Koh Samui" },
 };
 
 // ข้อมูลทั่วไปของเกาะ (ฉบับร่าง ให้เพื่อนตรวจอีกครั้ง)
@@ -1020,22 +1020,38 @@ $("detBack").addEventListener("click", () => {
 
 // ---------- แผนที่ ----------
 function renderMap() {
-  const pins = $("pins"), list = $("mapList");
-  pins.innerHTML = ""; list.innerHTML = "";
+  const pins = $("pins"), list = $("mapList"), off = $("offmaps"), B = MAP_BOUNDS;
+  pins.innerHTML = ""; list.innerHTML = ""; off.innerHTML = "";
   PLACES.forEach((p, i) => {
-    const [x, y] = MAP_PINS[p.id] || [50, 50];
-    const pin = document.createElement("button");
-    pin.className = "pin";
-    pin.style.left = x + "%"; pin.style.top = y + "%";
-    pin.style.setProperty("--d", (.15 + i * .05) + "s");
-    pin.innerHTML = `<div class="body"><span>${p.id}</span></div>`;
-    pin.addEventListener("click", () => openDetail({ kind: "place", data: p }));
-    pins.appendChild(pin);
+    let pin;
+    const ll = MAP_PINS[p.id], om = MAP_OFFMAP[p.id];
+    if (ll) {
+      const [lat, lon, opt = {}] = ll, [dx, dy] = opt.nudge || [0, 0];
+      pin = document.createElement("button");
+      pin.className = "pin";
+      pin.style.left = ((lon - B.w) / (B.e - B.w) * 100) + "%";
+      pin.style.top = ((B.n - lat) / (B.n - B.s) * 100) + "%";
+      pin.style.zIndex = Math.round((B.n - lat) * 1000);
+      pin.style.setProperty("--dx", dx + "px"); pin.style.setProperty("--dy", dy + "px");
+      pin.style.setProperty("--d", (.15 + i * .05) + "s");
+      const lead = dx || dy ? `<i class="lead" style="width:${Math.hypot(dx, dy - 6).toFixed(1)}px;transform:rotate(${Math.atan2(dy - 6, dx).toFixed(3)}rad)"></i>` : "";
+      pin.innerHTML = `${lead}<i class="dot"></i><div class="head"><div class="body"><span>${p.id}</span></div></div>`;
+      pins.appendChild(pin);
+    } else if (om) {
+      pin = document.createElement("button");
+      pin.className = "offmap";
+      pin.style.top = om.top + "px";
+      pin.innerHTML = `${ic("left")}<em>${p.id}</em><span><b></b><br><small></small></span>`;
+      pin.querySelector("b").textContent = p[lang].name;
+      pin.querySelector("small").textContent = t("offmapKm").replace("{km}", om.km);
+      off.appendChild(pin);
+    }
+    if (pin) pin.addEventListener("click", () => openDetail({ kind: "place", data: p }));
     const row = document.createElement("button");
     row.innerHTML = `<em>${p.id}</em><span></span>`;
     row.lastChild.textContent = p[lang].name;
-    row.addEventListener("pointerenter", () => { pin.classList.add("on"); row.classList.add("on"); });
-    row.addEventListener("pointerleave", () => { pin.classList.remove("on"); row.classList.remove("on"); });
+    row.addEventListener("pointerenter", () => { pin && pin.classList.add("on"); row.classList.add("on"); });
+    row.addEventListener("pointerleave", () => { pin && pin.classList.remove("on"); row.classList.remove("on"); });
     row.addEventListener("click", () => openDetail({ kind: "place", data: p }));
     list.appendChild(row);
   });
@@ -1056,11 +1072,10 @@ function renderInfo() {
   });
   // เครดิตภาพตามสัญญาอนุญาต (แสดงเฉพาะรูปที่ใส่ชื่อช่างภาพไว้ใน data.js)
   const credited = PLACES.filter((p) => p.credit && p.credit.by);
-  if (!credited.length) return;
   const c = document.createElement("div");
   c.className = "infocard credits glass rise";
   c.style.setProperty("--d", (INFO.length * .07) + "s");
-  c.innerHTML = `<span class="ic">${ic("view")}</span><div><h3></h3><ul></ul><p class="lic"></p></div>`;
+  c.innerHTML = `<span class="ic">${ic("view")}</span><div><h3></h3><ul></ul><p class="lic"></p><p class="lic map"></p></div>`;
   c.querySelector("h3").textContent = t("credits");
   credited.forEach((p) => {
     const li = document.createElement("li");
@@ -1068,6 +1083,7 @@ function renderInfo() {
     c.querySelector("ul").appendChild(li);
   });
   if (credited.some((p) => p.credit.license === "CC BY 2.0")) c.querySelector(".lic").textContent = "CC BY 2.0 · creativecommons.org/licenses/by/2.0";
+  c.querySelector(".lic.map").textContent = t("mapCredit") + " · Copernicus DEM GLO-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA";
   g.appendChild(c);
 }
 
