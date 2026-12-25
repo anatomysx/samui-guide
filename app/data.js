@@ -1,5 +1,5 @@
 // ข้อมูลสถานที่ทั้งหมดของตู้ แก้ข้อความหรือเพิ่มสถานที่ได้ที่ไฟล์นี้ไฟล์เดียว
-// img = รูปในโฟลเดอร์ img/  ·  art = รูปการ์ดหมวด  ·  pos = จุดโฟกัสของรูป (ถ้ารูปเป็นแนวตั้ง)  ·  map = คำค้นที่ใช้สร้าง QR เปิด Google Maps
+// img = รูปในโฟลเดอร์ img/  ·  credit = ชื่อช่างภาพและสัญญาอนุญาต (แสดงในหน้าข้อมูลเกาะ)  ·  art = รูปการ์ดหมวด  ·  pos = จุดโฟกัสของรูป (ถ้ารูปเป็นแนวตั้ง)  ·  map = คำค้นที่ใช้สร้าง QR เปิด Google Maps
 
 const CATEGORIES = [
   { id: "waterfall", icon: "💧", art: "img/cat-waterfall.jpg", img: "img/p05.jpg", th: "น้ำตก", en: "Waterfalls" },
@@ -47,7 +47,7 @@ const PLACES = [
       best: "November – April", tip: "Ideal for families and anyone looking for peace and quiet." },
   },
   {
-    id: 4, cats: ["sea"], img: "img/p04.jpg",
+    id: 4, cats: ["sea"], img: "img/p04.jpg", credit: { by: "Damian Moore", license: "CC BY 2.0" },
     map: "Choeng Mon Beach, Koh Samui",
     th: { name: "หาดเชิงมน", area: "ต.บ่อผุด อ.เกาะสมุย จ.สุราษฎร์ธานี",
       desc: "หาดเล็ก ๆ บรรยากาศเงียบสงบ น้ำทะเลใส เหมาะสำหรับการพักผ่อน ว่ายน้ำ และพายคายัค",
@@ -127,7 +127,7 @@ const PLACES = [
       best: "November – April", tip: "Bring sunscreen and snorkeling gear." },
   },
   {
-    id: 12, cats: ["island"], img: "img/p12.jpg",
+    id: 12, cats: ["island"], img: "img/p12.jpg", credit: { by: "DITSAKUL", license: "" },
     map: "Mu Ko Ang Thong National Marine Park",
     th: { name: "อุทยานแห่งชาติหมู่เกาะอ่างทอง", area: "ต.เกาะพะงันใกล้เกาะสมุย จ.สุราษฎร์ธานี",
       desc: "หมู่เกาะที่สวยงาม มีเกาะน้อยใหญ่ถึง 42 เกาะ ธรรมชาติอุดมสมบูรณ์ เหมาะสำหรับดำน้ำ พายเรือคายัค และเดินชมวิว",
@@ -156,32 +156,32 @@ const MAP_PINS = {
 
 // กิจกรรมแนะนำ (ฉบับร่าง รอเพื่อนยืนยันข้อมูลและรูป)
 const ACTIVITIES = [
-  { id: "a1", icon: "🤿", map: "Ang Thong National Marine Park",
+  { id: "a1", icon: "🤿", img: "img/a1.jpg", map: "Ang Thong National Marine Park",
     th: { name: "ดำน้ำตื้นและพายเรือคายัค หมู่เกาะอ่างทอง", short: "ทริปเรือเที่ยวเกาะ 1 วัน",
       desc: "นั่งเรือออกไปเที่ยวหมู่เกาะอ่างทอง ดำน้ำตื้นดูปลา พายเรือคายัคลอดถ้ำและอ่าว และเดินขึ้นจุดชมวิวบนเกาะ", tip: "จองทัวร์ล่วงหน้า 1 วัน พกครีมกันแดดและชุดว่ายน้ำ" },
     en: { name: "Snorkel & Kayak at Ang Thong", short: "Full-day island boat trip",
       desc: "Take a boat to the Ang Thong islands to snorkel with fish, kayak around caves and bays, and hike up to an island viewpoint.", tip: "Book a day ahead and bring sunscreen and swimwear." } },
-  { id: "a2", icon: "🏮", map: "Fisherman's Village Bophut Koh Samui",
+  { id: "a2", icon: "🏮", img: "img/a2.jpg", map: "Fisherman's Village Bophut Koh Samui",
     th: { name: "เดินถนนคนเดินหมู่บ้านชาวประมงบ่อผุด", short: "ช้อป ชิม เดินเล่นยามเย็น",
       desc: "ถนนเลียบทะเลที่มีอาคารไม้เก่า ร้านของฝาก ร้านอาหาร และของกินริมทาง บรรยากาศคึกคักช่วงเย็น", tip: "ไปช่วงเย็นจะคึกคักที่สุด (วันที่มีถนนคนเดินรอยืนยัน)" },
     en: { name: "Fisherman's Village Walking Street", short: "Shop, eat and stroll at dusk",
       desc: "A seaside street of old wooden shophouses, souvenir stores, restaurants and street food, lively in the evening.", tip: "Go in the evening for the best atmosphere (market days to be confirmed)." } },
-  { id: "a3", icon: "🥾", map: "Na Muang Waterfall Koh Samui",
+  { id: "a3", icon: "🥾", img: "img/a3.jpg", map: "Na Muang Waterfall Koh Samui",
     th: { name: "เดินป่าเล่นน้ำตกหน้าเมือง", short: "ธรรมชาติเย็นสบาย",
       desc: "เดินทางสั้นๆ ผ่านป่าเขียวขจีไปเล่นน้ำที่น้ำตกหน้าเมือง เหมาะกับคนชอบธรรมชาติ", tip: "ใส่รองเท้าที่เกาะพื้นดี หินอาจลื่น" },
     en: { name: "Na Mueang Waterfall Hike", short: "Cool, green nature",
       desc: "A short walk through lush forest to swim at Na Mueang Waterfall, great for nature lovers.", tip: "Wear shoes with good grip; the rocks can be slippery." } },
-  { id: "a4", icon: "🍲", map: "Thai cooking class Koh Samui",
+  { id: "a4", icon: "🍲", img: "img/a4.jpg", map: "Thai cooking class Koh Samui",
     th: { name: "เรียนทำอาหารไทย", short: "ทำเองกินเอง",
       desc: "เรียนทำอาหารไทยยอดนิยม เช่น ต้มยำ ผัดไทย แกงเขียวหวาน พร้อมเลือกวัตถุดิบสดๆ", tip: "หลายที่มีรอบเช้าและบ่าย ควรจองล่วงหน้า" },
     en: { name: "Thai Cooking Class", short: "Cook it, eat it",
       desc: "Learn to cook popular Thai dishes such as tom yum, pad thai and green curry using fresh ingredients.", tip: "Many schools run morning and afternoon classes; book ahead." } },
-  { id: "a5", icon: "🥊", map: "Muay Thai stadium Koh Samui",
+  { id: "a5", icon: "🥊", img: "img/a5.jpg", map: "Muay Thai stadium Koh Samui",
     th: { name: "ชมมวยไทย", short: "มันส์สุดยามค่ำ",
       desc: "ชมการชกมวยไทยของจริงที่สนามมวยบนเกาะ หรือลองเรียนมวยไทยเบื้องต้นกับครูมวย", tip: "ดูตารางรอบชกก่อนไป" },
     en: { name: "Watch Muay Thai", short: "Thrilling nights",
       desc: "Watch live Muay Thai fights at a stadium on the island, or try a beginner class with a trainer.", tip: "Check the fight schedule before you go." } },
-  { id: "a6", icon: "💆", map: "Thai massage spa Koh Samui",
+  { id: "a6", icon: "💆", img: "img/a6.jpg", map: "Thai massage spa Koh Samui",
     th: { name: "สปาและนวดแผนไทย", short: "ผ่อนคลายหลังเที่ยว",
       desc: "พักผ่อนด้วยการนวดแผนไทยหรือสปาสมุนไพร หลังเที่ยวมาทั้งวัน", tip: "เลือกร้านที่มีใบรับรองหมอนวด" },
     en: { name: "Spa & Thai Massage", short: "Unwind after a day out",

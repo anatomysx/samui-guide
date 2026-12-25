@@ -273,6 +273,9 @@
   .maplist button.on { background: rgba(11,116,209,.1); }
 
   /* ---------- ข้อมูลเกาะ ---------- */
+  .infocard.credits { grid-column: 1 / -1; }
+  .infocard.credits ul { list-style: none; margin-top: 4px; font-size: 14.5px; color: var(--muted); line-height: 1.7; columns: 2; column-gap: 28px; }
+  .infocard.credits .lic { font-size: 13px; margin-top: 6px; opacity: .8; }
   .infogrid { position: relative; z-index: 1; flex: 1; min-height: 0; overflow-y: auto; padding: 16px 20px 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-content: start; }
   .infocard { border-radius: var(--r-lg); padding: 22px 24px; display: flex; gap: 16px; }
   .infocard .ic { width: 52px; height: 52px; flex: none; border-radius: 16px; background: var(--grad); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 26px; box-shadow: 0 8px 18px -6px rgba(11,116,209,.7); }
@@ -659,7 +662,7 @@ const TEXT = {
         best: "ช่วงเวลาที่เหมาะ", tip: "คำแนะนำ", nophoto: "รอรูปจริง", introAll: "ดูที่เที่ยวทั้งหมด", scan: "สแกนนำทาง", backLong: "ย้อนกลับ", close: "ปิด", replay: "ฟังอีกครั้ง", stop: "หยุดเสียง",
         qrTitle: "สแกนเปิดแผนที่", qrText: "ใช้กล้องมือถือสแกน QR นี้ เพื่อนำทางด้วย Google Maps",
         nav: ["หน้าหลัก", "แผนที่", "กิจกรรม", "ข้อมูลเกาะ", "ตั้งค่า"],
-        mapTitle: "แผนที่เกาะสมุย", mapNote: "ภาพประกอบ ตำแหน่งโดยประมาณ · แตะหมุดเพื่อดูรายละเอียด", infoTitle: "ข้อมูลเกาะสมุย" },
+        credits: "เครดิตภาพ", photoBy: "ภาพโดย", mapTitle: "แผนที่เกาะสมุย", mapNote: "ภาพประกอบ ตำแหน่งโดยประมาณ · แตะหมุดเพื่อดูรายละเอียด", infoTitle: "ข้อมูลเกาะสมุย" },
   en: { tap: "Tap to begin", kicker: "TRAVEL EXPERIENCE GATEWAY", heroTitle: "Koh Samui", heroSub: "Tap the screen to explore places and things to do.",
         pickCat: "Choose a category", featured: "Recommended", see: "View details", back: "Back",
         hello: "Hello! I'm Samui Gateway", helloLine: "Where would you like to go? Pick a category.",
@@ -667,7 +670,7 @@ const TEXT = {
         best: "Best time to visit", tip: "Tip", nophoto: "Photo coming", introAll: "Explore all places", scan: "Scan for directions", backLong: "Back", close: "Close", replay: "Listen again", stop: "Stop",
         qrTitle: "Scan for directions", qrText: "Scan this QR code with your phone camera to open the route in Google Maps.",
         nav: ["Home", "Map", "Activities", "About", "Settings"],
-        mapTitle: "Koh Samui Map", mapNote: "Illustration, approximate locations · Tap a pin for details", infoTitle: "About Koh Samui" },
+        credits: "Photo credits", photoBy: "Photo by", mapTitle: "Koh Samui Map", mapNote: "Illustration, approximate locations · Tap a pin for details", infoTitle: "About Koh Samui" },
 };
 
 // ข้อมูลทั่วไปของเกาะ (ฉบับร่าง ให้เพื่อนตรวจอีกครั้ง)
@@ -1051,6 +1054,21 @@ function renderInfo() {
     d.querySelector("p").textContent = c[lang][1];
     g.appendChild(d);
   });
+  // เครดิตภาพตามสัญญาอนุญาต (แสดงเฉพาะรูปที่ใส่ชื่อช่างภาพไว้ใน data.js)
+  const credited = PLACES.filter((p) => p.credit && p.credit.by);
+  if (!credited.length) return;
+  const c = document.createElement("div");
+  c.className = "infocard credits glass rise";
+  c.style.setProperty("--d", (INFO.length * .07) + "s");
+  c.innerHTML = `<span class="ic">${ic("view")}</span><div><h3></h3><ul></ul><p class="lic"></p></div>`;
+  c.querySelector("h3").textContent = t("credits");
+  credited.forEach((p) => {
+    const li = document.createElement("li");
+    li.textContent = `${p[lang].name} · ${t("photoBy")} ${p.credit.by}${p.credit.license ? " · " + p.credit.license : ""}`;
+    c.querySelector("ul").appendChild(li);
+  });
+  if (credited.some((p) => p.credit.license === "CC BY 2.0")) c.querySelector(".lic").textContent = "CC BY 2.0 · creativecommons.org/licenses/by/2.0";
+  g.appendChild(c);
 }
 
 // ---------- กลับหน้าพักเมื่อไม่มีคนใช้ ----------

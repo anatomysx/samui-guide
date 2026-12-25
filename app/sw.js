@@ -1,6 +1,6 @@
 // เก็บไฟล์ของตู้ไว้ในเครื่อง iPad เพื่อให้เปิดได้แม้อินเทอร์เน็ตหลุด
 // แก้ไฟล์ใดๆ แล้วให้เปลี่ยนเลขเวอร์ชันนี้ เครื่องจะโหลดชุดใหม่เอง
-const CACHE = "samui-kiosk-v3";
+const CACHE = "samui-kiosk-v4";
 const FILES = [
   "./",
   "index.html",
@@ -38,6 +38,12 @@ const FILES = [
   "img/cat-island.jpg",
   "img/cat-view.jpg",
   "img/cat-act.jpg",
+  "img/a1.jpg",
+  "img/a2.jpg",
+  "img/a3.jpg",
+  "img/a4.jpg",
+  "img/a5.jpg",
+  "img/a6.jpg",
   "img/p01.jpg",
   "img/p02.jpg",
   "img/p03.jpg",
