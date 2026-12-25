@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Samui Guide">
-<title>Samui Guide</title>
+<title>ประตูประสบการณ์การท่องเที่ยวเกาะสมุย</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#0b74d1">
@@ -38,18 +38,10 @@
   /* ---------- ฉากหลังร่วม: ท้องฟ้า แสงแดด และแสงฟุ้ง ---------- */
   .scene { position: fixed; inset: 0; z-index: 0; overflow: hidden;
     background: linear-gradient(180deg, #bfe8ff 0%, #7fcff5 28%, #2d9bdc 58%, #0b5fa8 82%, #083f7a 100%); }
-  .scene .sun { position: absolute; width: 760px; height: 760px; right: -180px; top: -320px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(255,250,230,.95) 0%, rgba(255,240,200,.45) 22%, rgba(255,255,255,0) 60%); }
-  .scene .orb { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .55; animation: float 22s ease-in-out infinite; }
-  .scene .o1 { width: 520px; height: 520px; left: -140px; top: 220px; background: #3fd0e8; }
-  .scene .o2 { width: 460px; height: 460px; right: 60px; bottom: -160px; background: #1f6fd6; animation-delay: -8s; }
-  .scene .o3 { width: 300px; height: 300px; left: 42%; top: 38%; background: #8fe3ff; opacity: .35; animation-delay: -14s; }
-  .scene .horizon { position: absolute; left: 0; right: 0; top: 52%; height: 2px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); filter: blur(1px); }
-  .scene .glint { position: absolute; left: 0; right: 0; top: 52%; bottom: 0;
-    background: repeating-linear-gradient(180deg, rgba(255,255,255,.05) 0 2px, transparent 2px 14px); opacity: .6;
-    -webkit-mask-image: linear-gradient(180deg, #000, transparent 70%); mask-image: linear-gradient(180deg, #000, transparent 70%); }
-  .scene .photo { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity .6s; }
-  @keyframes float { 50% { transform: translate(40px, -30px) scale(1.08); } }
+  .scene .photo { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity .8s; }
+  .scene .photo.home { background-image: url(img/bg-home.jpg); opacity: 1; }
+  .scene .photo.inner { background-image: url(img/bg-inner.jpg); }
+  .scene.inner .photo.inner { opacity: 1; }
 
   /* ---------- หน้าจอ ---------- */
   .screen { position: fixed; inset: 0; z-index: 1; display: none; flex-direction: column; }
@@ -73,8 +65,8 @@
   .brand { display: flex; align-items: center; gap: 12px; padding: 2px 6px 2px 0; }
   .brand .mark { width: 44px; height: 44px; border-radius: 14px; background: var(--grad); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 26px;
     box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 6px 14px -4px rgba(11,116,209,.6); }
-  .brand b { display: block; font-size: 21px; font-weight: 700; letter-spacing: 1.5px; color: var(--navy); line-height: 1.1; }
-  .brand small { display: block; font-size: 11px; letter-spacing: 4.5px; color: var(--blue); font-weight: 500; }
+  .brand b { display: block; font-size: 19px; font-weight: 700; letter-spacing: 0; color: var(--navy); line-height: 1.1; }
+  .brand small { display: block; font-size: 10.5px; letter-spacing: 2.2px; color: var(--blue); font-weight: 500; }
   .spacer { flex: 1; }
   .pagehead { display: flex; align-items: center; gap: 12px; }
   .pagehead h1 { font-size: 26px; font-weight: 700; color: var(--navy); }
@@ -111,6 +103,11 @@
   .tile .num { position: absolute; z-index: 1; right: 12px; top: 12px; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
     background: rgba(255,255,255,.9); color: var(--blue); font-weight: 700; font-size: 15px; box-shadow: var(--sh-1); }
   .tile.act { border: 2px solid rgba(255,255,255,.9); }
+  .tile.illu { background: #cfeefc; }
+  .tile.illu img { height: calc(100% - 50px); }
+  .tile.illu::after { display: none; }
+  .tile.illu .cap { background: rgba(255,255,255,.92); color: var(--navy); }
+  .tile.illu .cap b { text-shadow: none; }
 
   /* ---------- มาสคอต (rig แยกชิ้น) ---------- */
   /* ---------- มาสคอต (ประกอบจากชิ้นส่วนรูป) ---------- */
@@ -172,7 +169,7 @@
   .attract-row { display: flex; align-items: center; gap: 36px; }
   #attract .bot { width: 290px; height: 390px; }
   .hero { border-radius: 32px; padding: 40px 48px 42px; width: 560px; }
-  .hero .kicker { font-size: 15px; letter-spacing: 4px; color: var(--blue); font-weight: 600; }
+  .hero .kicker { font-size: 17px; letter-spacing: .5px; color: var(--blue); font-weight: 600; }
   .hero h1 { font-size: 64px; line-height: 1.12; font-weight: 700; margin: 6px 0 6px;
     background: linear-gradient(120deg, #0a2540 10%, #0b74d1 60%, #19b8e6 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .hero .sub { font-size: 20px; color: var(--muted); }
@@ -382,18 +379,16 @@
 </head>
 <body>
 
-<!-- ฉากหลังร่วมทุกหน้า: ใส่รูปจริงได้ที่ .photo เมื่อได้ไฟล์ bg-home.jpg -->
-<div class="scene" aria-hidden="true">
-  <div class="sun"></div>
-  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
-  <div class="horizon"></div><div class="glint"></div>
-  <div class="photo" id="scenePhoto"></div>
+<!-- ฉากหลังร่วมทุกหน้า: หน้าพัก/หน้าหลักใช้ภาพคมชัด หน้าด้านในใช้ภาพเบลอ -->
+<div class="scene" id="scene" aria-hidden="true">
+  <div class="photo home"></div>
+  <div class="photo inner"></div>
 </div>
 
 
 <section id="boot" class="screen on">
   <div class="bootcard glass">
-    <div class="brand"><div class="mark">🌴</div><div><b>KOH SAMUI</b><small>THAILAND</small></div></div>
+    <div class="brand"><div class="mark">🌴</div><div><b>ประตูประสบการณ์การท่องเที่ยวเกาะสมุย</b><small>KOH SAMUI TRAVEL EXPERIENCE GATEWAY</small></div></div>
     <p>เจ้าหน้าที่: แตะปุ่มด้านล่าง 1 ครั้งเพื่อเปิดระบบตู้ และอนุญาตให้ใช้กล้องเมื่อ iPad ถาม</p>
     <button class="primary" id="bootBtn">เริ่มระบบตู้</button>
   </div>
@@ -437,7 +432,7 @@
 
 <section id="home" class="screen">
   <header class="topbar glass">
-    <div class="brand" data-hold><div class="mark">🌴</div><div><b>KOH SAMUI</b><small>THAILAND</small></div></div>
+    <div class="brand" data-hold><div class="mark">🌴</div><div><b>ประตูประสบการณ์การท่องเที่ยวเกาะสมุย</b><small>KOH SAMUI TRAVEL EXPERIENCE GATEWAY</small></div></div>
     <div class="spacer"></div>
     <div class="flags" data-flags></div>
   </header>
@@ -657,15 +652,15 @@ const ICON = {
 const ic = (name) => `<svg class="i" viewBox="0 0 24 24">${ICON[name] || ICON.spark}</svg>`;
 
 const TEXT = {
-  th: { tap: "แตะเพื่อเริ่มต้น", kicker: "WELCOME TO", heroTitle: "เกาะสมุย", heroSub: "ยินดีต้อนรับ แตะหน้าจอเพื่อดูที่เที่ยวและกิจกรรม",
+  th: { tap: "แตะเพื่อเริ่มต้น", kicker: "ประตูประสบการณ์การท่องเที่ยว", heroTitle: "เกาะสมุย", heroSub: "ยินดีต้อนรับ แตะหน้าจอเพื่อดูที่เที่ยวและกิจกรรม",
         pickCat: "เลือกหมวดหมู่", featured: "สถานที่แนะนำ", see: "ดูรายละเอียด", back: "กลับ",
-        hello: "สวัสดีครับ! น้องสมุยเกตเวย์", helloLine: "อยากไปเที่ยวแบบไหน เลือกหมวดได้เลยครับ",
+        hello: "สวัสดีค่ะ! น้องสมุยเกตเวย์", helloLine: "อยากไปเที่ยวแบบไหน เลือกหมวดได้เลยค่ะ",
         activities: "กิจกรรม", activityTab: "กิจกรรมแนะนำ", items: "รายการ", places: "แห่ง",
         best: "ช่วงเวลาที่เหมาะ", tip: "คำแนะนำ", nophoto: "รอรูปจริง", introAll: "ดูที่เที่ยวทั้งหมด", scan: "สแกนนำทาง", backLong: "ย้อนกลับ", close: "ปิด", replay: "ฟังอีกครั้ง", stop: "หยุดเสียง",
         qrTitle: "สแกนเปิดแผนที่", qrText: "ใช้กล้องมือถือสแกน QR นี้ เพื่อนำทางด้วย Google Maps",
         nav: ["หน้าหลัก", "แผนที่", "กิจกรรม", "ข้อมูลเกาะ", "ตั้งค่า"],
         mapTitle: "แผนที่เกาะสมุย", mapNote: "ภาพประกอบ ตำแหน่งโดยประมาณ · แตะหมุดเพื่อดูรายละเอียด", infoTitle: "ข้อมูลเกาะสมุย" },
-  en: { tap: "Tap to begin", kicker: "WELCOME TO", heroTitle: "Koh Samui", heroSub: "Tap the screen to explore places and things to do.",
+  en: { tap: "Tap to begin", kicker: "TRAVEL EXPERIENCE GATEWAY", heroTitle: "Koh Samui", heroSub: "Tap the screen to explore places and things to do.",
         pickCat: "Choose a category", featured: "Recommended", see: "View details", back: "Back",
         hello: "Hello! I'm Samui Gateway", helloLine: "Where would you like to go? Pick a category.",
         activities: "Activities", activityTab: "Things to do", items: "items", places: "places",
@@ -689,11 +684,15 @@ const INFO = [
 
 const DEFAULTS = { lang: "th", greet: true, sens: 5, cool: 30, idle: 60, pin: "1234",
   voice: true, sfx: true, vol: 1, rate: 1, voiceTh: "", voiceEn: "", greetMode: "both",
-  msgTh: "สวัสดีครับ ยินดีต้อนรับสู่เกาะสมุย", msgEn: "Hello! Welcome to Koh Samui" };
+  msgTh: "สวัสดีค่ะ ยินดีต้อนรับสู่เกาะสมุย", msgEn: "Hello! Welcome to Koh Samui" };
 const STORE_KEY = "samuiKioskSettingsApp";
 let settings = loadSettings();
 function loadSettings() {
-  try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(STORE_KEY) || "{}") }; }
+  try {
+    const s = { ...DEFAULTS, ...JSON.parse(localStorage.getItem(STORE_KEY) || "{}") };
+    if (s.msgTh === "สวัสดีครับ ยินดีต้อนรับสู่เกาะสมุย") s.msgTh = DEFAULTS.msgTh; // คำทักเดิมก่อนเปลี่ยนน้องเป็นผู้หญิง
+    return s;
+  }
   catch { return { ...DEFAULTS }; }
 }
 function saveSettings() { localStorage.setItem(STORE_KEY, JSON.stringify(settings)); }
@@ -757,6 +756,7 @@ function swap(name) {
   if (["home", "list", "map", "info"].includes(screen)) prevScreen = screen;
   if (screen === "intro") prevScreen = "home";
   screen = name;
+  $("scene").classList.toggle("inner", !["boot", "attract", "home", "intro"].includes(name));
   render(name);
   document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("on", s.id === name));
   const el = $(name);
@@ -857,7 +857,7 @@ function tile(opts) {
   b.style.setProperty("--d", (opts.delay || 0) + "s");
   b.innerHTML = (opts.img ? '<img alt="" loading="lazy">' : `<div class="ph">${ic(opts.icon)}${opts.noPhoto ? `<small>${opts.noPhoto}</small>` : ""}</div>`) +
     '<span class="light"></span><div class="cap"></div>';
-  if (opts.img) b.querySelector("img").src = imgSrc(opts.img);
+  if (opts.img) { const im = b.querySelector("img"); im.src = imgSrc(opts.img); if (opts.pos) im.style.objectPosition = opts.pos; }
   b.querySelector(".cap").innerHTML = opts.cap;
   if (opts.num) b.insertAdjacentHTML("beforeend", `<span class="num">${opts.num}</span>`);
   tiltOn(b);
@@ -872,11 +872,11 @@ function renderHome() {
   botDo("wave", 2200);
   const cats = $("cats");
   cats.innerHTML = "";
-  const items = CATEGORIES.map((c) => ({ id: c.id, label: c[lang], img: c.img }))
-    .concat([{ id: "act", label: t("activities") }]);
+  const items = CATEGORIES.map((c) => ({ id: c.id, label: c[lang], img: c.art || c.img }))
+    .concat([{ id: "act", label: t("activities"), img: ACTIVITY_ART }]);
   items.forEach((c, i) => {
     cats.appendChild(tile({
-      img: c.img, icon: c.id === "act" ? "spark" : c.id, delay: .08 + i * .05, extra: c.id === "act" ? "act" : "",
+      img: c.img, icon: c.id === "act" ? "spark" : c.id, delay: .08 + i * .05, extra: "illu" + (c.id === "act" ? " act" : ""),
       cap: `<span class="ic">${ic(c.id === "act" ? "spark" : c.id)}</span><b>${esc(c.label)}</b>`,
       onClick: () => { listMode = c.id === "act" ? { type: "act" } : { type: "cat", id: c.id }; go("list"); sayLater(c.label); },
     }));
@@ -887,6 +887,7 @@ function renderHome() {
     <span class="badge">${ic("star")}<span></span></span><h2></h2><div class="area">${ic("pin")}<span></span></div><p></p>
     <span class="primary"><span></span>${ic("arrow")}</span></div>`;
   f.querySelector("img").src = imgSrc(p.img);
+  f.querySelector("img").style.objectPosition = p.pos || "";
   f.querySelector(".badge span").textContent = t("featured");
   f.querySelector("h2").textContent = p[lang].name;
   f.querySelector(".area span").textContent = p[lang].area;
@@ -902,6 +903,7 @@ function renderIntro() {
   const cat = CATEGORIES.find((c) => c.id === p.cats[0]);
   $("introImg").innerHTML = '<img alt="">';
   $("introImg").firstChild.src = imgSrc(p.img);
+  $("introImg").firstChild.style.objectPosition = p.pos || "";
   $("introBack").innerHTML = ic("back");
   $("iBadge").innerHTML = ic("star") + `<span>${esc(t("featured"))}</span>`;
   $("iChip").innerHTML = ic(cat.id) + `<span>${esc(cat[lang])}</span>`;
@@ -964,7 +966,7 @@ function renderList() {
   items.forEach((it, i) => {
     const d = it.data, isAct = it.kind === "act";
     grid.appendChild(tile({
-      img: d.img, icon: isAct ? d.id : d.cats[0], noPhoto: t("nophoto"), delay: i * .06, num: isAct ? "" : d.id,
+      img: d.img, pos: d.pos, icon: isAct ? d.id : d.cats[0], noPhoto: t("nophoto"), delay: i * .06, num: isAct ? "" : d.id,
       cap: `<b>${esc(d[lang].name)}</b><small>${esc(isAct ? d[lang].short : d[lang].area)}</small>`,
       onClick: () => openDetail(it),
     }));
@@ -979,7 +981,7 @@ function renderDetail() {
   if (!detailItem) return;
   const d = detailItem.data, tx = d[lang], isAct = detailItem.kind === "act";
   $("dPic").innerHTML = d.img ? '<img alt="">' : `<div class="ph">${ic(d.id)}</div>`;
-  if (d.img) $("dPic").firstChild.src = imgSrc(d.img);
+  if (d.img) { $("dPic").firstChild.src = imgSrc(d.img); $("dPic").firstChild.style.objectPosition = d.pos || ""; }
   if (isAct) {
     $("detHead").textContent = t("activityTab");
     $("dChip").innerHTML = ic("spark") + "<span></span>";
@@ -1213,7 +1215,7 @@ function voiceForm() {
 }
 document.querySelectorAll("[data-test]").forEach((b) => b.addEventListener("click", () => {
   const l = b.dataset.test;
-  say([{ text: l === "th" ? "สวัสดีครับ ยินดีต้อนรับสู่เกาะสมุย" : "Hello, welcome to Koh Samui", lang: l }], { ...voiceForm(), voice: true });
+  say([{ text: l === "th" ? "สวัสดีค่ะ ยินดีต้อนรับสู่เกาะสมุย" : "Hello, welcome to Koh Samui", lang: l }], { ...voiceForm(), voice: true });
 }));
 
 // ---------- เข้าหน้าตั้งค่า: ปุ่มตั้งค่า หรือกดค้างที่โลโก้ 3 วินาที แล้วใส่ PIN ----------

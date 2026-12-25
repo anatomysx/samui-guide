@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Samui Guide">
-<title>Samui Guide</title>
+<title>ประตูประสบการณ์การท่องเที่ยวเกาะสมุย</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
   :root {
@@ -70,8 +70,8 @@
   .brand { display: flex; align-items: center; gap: 12px; padding: 2px 6px 2px 0; }
   .brand .mark { width: 44px; height: 44px; border-radius: 14px; background: var(--grad); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 26px;
     box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 6px 14px -4px rgba(11,116,209,.6); }
-  .brand b { display: block; font-size: 21px; font-weight: 700; letter-spacing: 1.5px; color: var(--navy); line-height: 1.1; }
-  .brand small { display: block; font-size: 11px; letter-spacing: 4.5px; color: var(--blue); font-weight: 500; }
+  .brand b { display: block; font-size: 19px; font-weight: 700; letter-spacing: 0; color: var(--navy); line-height: 1.1; }
+  .brand small { display: block; font-size: 10.5px; letter-spacing: 2.2px; color: var(--blue); font-weight: 500; }
   .spacer { flex: 1; }
   .pagehead { display: flex; align-items: center; gap: 12px; }
   .pagehead h1 { font-size: 26px; font-weight: 700; color: var(--navy); }
@@ -153,7 +153,7 @@
   .attract-row { display: flex; align-items: center; gap: 36px; }
   #attract .bot { width: 290px; height: 390px; }
   .hero { border-radius: 32px; padding: 40px 48px 42px; width: 560px; }
-  .hero .kicker { font-size: 15px; letter-spacing: 4px; color: var(--blue); font-weight: 600; }
+  .hero .kicker { font-size: 17px; letter-spacing: .5px; color: var(--blue); font-weight: 600; }
   .hero h1 { font-size: 64px; line-height: 1.12; font-weight: 700; margin: 6px 0 6px;
     background: linear-gradient(120deg, #0a2540 10%, #0b74d1 60%, #19b8e6 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .hero .sub { font-size: 20px; color: var(--muted); }
@@ -371,7 +371,7 @@
 
 <section id="boot" class="screen on">
   <div class="bootcard glass">
-    <div class="brand"><div class="mark">🌴</div><div><b>KOH SAMUI</b><small>THAILAND</small></div></div>
+    <div class="brand"><div class="mark">🌴</div><div><b>ประตูประสบการณ์การท่องเที่ยวเกาะสมุย</b><small>KOH SAMUI TRAVEL EXPERIENCE GATEWAY</small></div></div>
     <p>เจ้าหน้าที่: แตะปุ่มด้านล่าง 1 ครั้งเพื่อเปิดระบบตู้ และอนุญาตให้ใช้กล้องเมื่อ iPad ถาม</p>
     <button class="primary" id="bootBtn">เริ่มระบบตู้</button>
   </div>
@@ -414,7 +414,7 @@
 
 <section id="home" class="screen">
   <header class="topbar glass">
-    <div class="brand" data-hold><div class="mark">🌴</div><div><b>KOH SAMUI</b><small>THAILAND</small></div></div>
+    <div class="brand" data-hold><div class="mark">🌴</div><div><b>ประตูประสบการณ์การท่องเที่ยวเกาะสมุย</b><small>KOH SAMUI TRAVEL EXPERIENCE GATEWAY</small></div></div>
     <div class="spacer"></div>
     <div class="flags" data-flags></div>
   </header>
@@ -625,15 +625,15 @@ const ICON = {
 const ic = (name) => `<svg class="i" viewBox="0 0 24 24">${ICON[name] || ICON.spark}</svg>`;
 
 const TEXT = {
-  th: { tap: "แตะเพื่อเริ่มต้น", kicker: "WELCOME TO", heroTitle: "เกาะสมุย", heroSub: "ยินดีต้อนรับ แตะหน้าจอเพื่อดูที่เที่ยวและกิจกรรม",
+  th: { tap: "แตะเพื่อเริ่มต้น", kicker: "ประตูประสบการณ์การท่องเที่ยว", heroTitle: "เกาะสมุย", heroSub: "ยินดีต้อนรับ แตะหน้าจอเพื่อดูที่เที่ยวและกิจกรรม",
         pickCat: "เลือกหมวดหมู่", featured: "สถานที่แนะนำ", see: "ดูรายละเอียด", back: "กลับ",
-        hello: "สวัสดีครับ! น้องสมุยเกตเวย์", helloLine: "อยากไปเที่ยวแบบไหน เลือกหมวดได้เลยครับ",
+        hello: "สวัสดีค่ะ! น้องสมุยเกตเวย์", helloLine: "อยากไปเที่ยวแบบไหน เลือกหมวดได้เลยค่ะ",
         activities: "กิจกรรม", activityTab: "กิจกรรมแนะนำ", items: "รายการ", places: "แห่ง",
         best: "ช่วงเวลาที่เหมาะ", tip: "คำแนะนำ", nophoto: "รอรูปจริง", introAll: "ดูที่เที่ยวทั้งหมด", scan: "สแกนนำทาง", backLong: "ย้อนกลับ", close: "ปิด",
         qrTitle: "สแกนเปิดแผนที่", qrText: "ใช้กล้องมือถือสแกน QR นี้ เพื่อนำทางด้วย Google Maps",
         nav: ["หน้าหลัก", "แผนที่", "กิจกรรม", "ข้อมูลเกาะ", "ตั้งค่า"],
         mapTitle: "แผนที่เกาะสมุย", mapNote: "ภาพประกอบ ตำแหน่งโดยประมาณ · แตะหมุดเพื่อดูรายละเอียด", infoTitle: "ข้อมูลเกาะสมุย" },
-  en: { tap: "Tap to begin", kicker: "WELCOME TO", heroTitle: "Koh Samui", heroSub: "Tap the screen to explore places and things to do.",
+  en: { tap: "Tap to begin", kicker: "TRAVEL EXPERIENCE GATEWAY", heroTitle: "Koh Samui", heroSub: "Tap the screen to explore places and things to do.",
         pickCat: "Choose a category", featured: "Recommended", see: "View details", back: "Back",
         hello: "Hello! I'm Samui Gateway", helloLine: "Where would you like to go? Pick a category.",
         activities: "Activities", activityTab: "Things to do", items: "items", places: "places",
@@ -656,7 +656,7 @@ const INFO = [
 ];
 
 const DEFAULTS = { lang: "th", greet: true, sens: 5, cool: 30, idle: 60, pin: "1234",
-  msgTh: "สวัสดีครับ ยินดีต้อนรับสู่เกาะสมุย", msgEn: "Hello! Welcome to Koh Samui" };
+  msgTh: "สวัสดีค่ะ ยินดีต้อนรับสู่เกาะสมุย", msgEn: "Hello! Welcome to Koh Samui" };
 const STORE_KEY = "samuiKioskSettingsV3";
 let settings = loadSettings();
 function loadSettings() {

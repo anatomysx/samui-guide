@@ -1,13 +1,16 @@
 // ข้อมูลสถานที่ทั้งหมดของตู้ แก้ข้อความหรือเพิ่มสถานที่ได้ที่ไฟล์นี้ไฟล์เดียว
-// img = รูปในโฟลเดอร์ img/ (ใช้ร่วมกับเวอร์ชันแรก)  ·  map = คำค้นที่ใช้สร้าง QR เปิด Google Maps
+// img = รูปในโฟลเดอร์ img/  ·  art = รูปการ์ดหมวด  ·  pos = จุดโฟกัสของรูป (ถ้ารูปเป็นแนวตั้ง)  ·  map = คำค้นที่ใช้สร้าง QR เปิด Google Maps
 
 const CATEGORIES = [
-  { id: "waterfall", icon: "💧", img: "img/p05.jpg", th: "น้ำตก", en: "Waterfalls" },
-  { id: "sea", icon: "🏖️", img: "img/p01.jpg", th: "ทะเล", en: "Beaches" },
-  { id: "temple", icon: "🛕", img: "img/p07.jpg", th: "วัด", en: "Temples" },
-  { id: "island", icon: "🏝️", img: "img/p11.jpg", th: "เกาะ", en: "Islands" },
-  { id: "view", icon: "📸", img: "img/p09.jpg", th: "จุดชมวิว", en: "Viewpoints" },
+  { id: "waterfall", icon: "💧", art: "img/cat-waterfall.jpg", img: "img/p05.jpg", th: "น้ำตก", en: "Waterfalls" },
+  { id: "sea", icon: "🏖️", art: "img/cat-sea.jpg", img: "img/p01.jpg", th: "ทะเล", en: "Beaches" },
+  { id: "temple", icon: "🛕", art: "img/cat-temple.jpg", img: "img/p07.jpg", th: "วัด", en: "Temples" },
+  { id: "island", icon: "🏝️", art: "img/cat-island.jpg", img: "img/p11.jpg", th: "เกาะ", en: "Islands" },
+  { id: "view", icon: "📸", art: "img/cat-view.jpg", img: "img/p09.jpg", th: "จุดชมวิว", en: "Viewpoints" },
 ];
+
+// รูปการ์ดหมวด "กิจกรรม" บนหน้าหลัก
+const ACTIVITY_ART = "img/cat-act.jpg";
 
 // สถานที่แนะนำบนหน้าหลัก (ใส่ id ของสถานที่ที่ต้องการ 1 แห่ง)
 const FEATURED_ID = 10;
@@ -104,7 +107,7 @@ const PLACES = [
       best: "Morning – evening", tip: "Come in the evening for the sunset. The weather is lovely." },
   },
   {
-    id: 10, cats: ["temple"], img: "img/p10.jpg",
+    id: 10, cats: ["temple"], img: "img/p10.jpg", pos: "50% 22%",
     map: "Guan Yu Shrine, Koh Samui",
     th: { name: "ศาลเจ้าพ่อกวนอู", area: "ต.บ่อผุด อ.เกาะสมุย จ.สุราษฎร์ธานี",
       desc: "ศาลเจ้าศักดิ์สิทธิ์ของชาวสมุยและนักท่องเที่ยว นิยมมาไหว้ขอพรเรื่องโชคลาภและความปลอดภัย",

@@ -1,6 +1,6 @@
 {
-  "name": "Samui Guide",
-  "short_name": "Samui Guide",
+  "name": "ประตูประสบการณ์การท่องเที่ยวเกาะสมุย",
+  "short_name": "Samui Gateway",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
