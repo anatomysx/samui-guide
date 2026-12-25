@@ -1146,8 +1146,8 @@ document.addEventListener("dblclick", (e) => e.preventDefault());
 document.addEventListener("contextmenu", (e) => e.preventDefault());
 window.addEventListener("resize", () => document.querySelectorAll("[data-nav]").forEach(placePill));
 
-// โหมดตัวอย่างให้ลูกค้าดูบนคอม: ?demo ข้ามหน้าเริ่มระบบ
-if (/[?&]demo/.test(location.search)) go("home", true);
+// โหมดตัวอย่างให้ลูกค้าดูบนคอม: ?demo ข้ามหน้าเริ่มระบบ ไปหน้าพักเลย (แตะแล้วเข้าหน้าแนะนำ)
+if (/[?&]demo/.test(location.search)) go("attract", true);
 </script>
 </body>
 </html>
