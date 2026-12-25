@@ -10,7 +10,7 @@ const CATEGORIES = [
 ];
 
 // สถานที่แนะนำบนหน้าหลัก (ใส่ id ของสถานที่ที่ต้องการ 1 แห่ง)
-const FEATURED_ID = 7;
+const FEATURED_ID = 10;
 
 const PLACES = [
   {
