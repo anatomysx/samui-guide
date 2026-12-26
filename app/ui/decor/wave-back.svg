@@ -1,0 +1,5 @@
+<svg preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" width="1440" height="260" viewBox="0 0 1440 260">
+<defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D5F5FB"/><stop offset=".54" stop-color="#94E3EF"/><stop offset="1" stop-color="#6BCBE0"/></linearGradient></defs>
+<path fill="url(#sea)" d="M0 96 C100 96 136 53 235 47 C340 38 404 104 512 109 C635 115 678 74 771 57 C880 37 925 72 1026 81 C1132 90 1168 40 1265 48 C1340 54 1373 96 1440 96 V260 H0Z"/>
+<path fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-opacity=".45" stroke-linecap="round" d="M105 78 Q165 45 234 47 M569 108 Q607 107 650 95 M936 71 Q977 84 1026 81 M1200 51 Q1230 45 1265 48"/>
+</svg>

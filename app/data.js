@@ -14,6 +14,8 @@ const ACTIVITY_ART = "img/cat-act.jpg";
 
 // สถานที่แนะนำบนหน้าหลัก (ใส่ id ของสถานที่ที่ต้องการ 1 แห่ง)
 const FEATURED_ID = 10;
+// การ์ดสถานที่แนะนำบนหน้าหลัก (ใบแรกคือ FEATURED_ID เสมอ แสดงสูงสุด 4 ใบ) เปลี่ยนเลขได้ตาม id ใน PLACES
+const HOME_PICKS = [7, 1, 5, 12];
 
 const PLACES = [
   {
