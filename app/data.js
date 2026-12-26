@@ -2,15 +2,15 @@
 // img = รูปในโฟลเดอร์ img/  ·  credit = ชื่อช่างภาพและสัญญาอนุญาต (แสดงในหน้าข้อมูลเกาะ)  ·  art = รูปการ์ดหมวด  ·  pos = จุดโฟกัสของรูป (ถ้ารูปเป็นแนวตั้ง)  ·  map = คำค้นที่ใช้สร้าง QR เปิด Google Maps
 
 const CATEGORIES = [
-  { id: "waterfall", icon: "💧", art: "img/cat-waterfall.jpg", img: "img/p05.jpg", th: "น้ำตก", en: "Waterfalls" },
-  { id: "sea", icon: "🏖️", art: "img/cat-sea.jpg", img: "img/p01.jpg", th: "ทะเล", en: "Beaches" },
-  { id: "temple", icon: "🛕", art: "img/cat-temple.jpg", img: "img/p07.jpg", th: "วัด", en: "Temples" },
-  { id: "island", icon: "🏝️", art: "img/cat-island.jpg", img: "img/p11.jpg", th: "เกาะ", en: "Islands" },
-  { id: "view", icon: "📸", art: "img/cat-view.jpg", img: "img/p09.jpg", th: "จุดชมวิว", en: "Viewpoints" },
+  { id: "waterfall", icon: "💧", art: "ui/categories/waterfall.webp", img: "img/p05.jpg", th: "น้ำตก", en: "Waterfalls" },
+  { id: "sea", icon: "🏖️", art: "ui/categories/beach.webp", img: "img/p01.jpg", th: "ทะเล", en: "Beaches" },
+  { id: "temple", icon: "🛕", art: "ui/categories/temple.webp", img: "img/p07.jpg", th: "วัด", en: "Temples" },
+  { id: "island", icon: "🏝️", art: "ui/categories/island.webp", img: "img/p11.jpg", th: "เกาะ", en: "Islands" },
+  { id: "view", icon: "📸", art: "ui/categories/viewpoint.webp", img: "img/p09.jpg", th: "จุดชมวิว", en: "Viewpoints" },
 ];
 
 // รูปการ์ดหมวด "กิจกรรม" บนหน้าหลัก
-const ACTIVITY_ART = "img/cat-act.jpg";
+const ACTIVITY_ART = "ui/categories/activities.webp";
 
 // สถานที่แนะนำบนหน้าหลัก (ใส่ id ของสถานที่ที่ต้องการ 1 แห่ง)
 const FEATURED_ID = 10;
