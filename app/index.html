@@ -221,14 +221,15 @@
   .camdot.on { display: flex; }
 
   /* ---------- หน้าหลัก ---------- */
-  .main { position: relative; z-index: 1; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; padding: 10px 18px 12px; }
+  .main { position: relative; z-index: 1; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; padding: 10px 18px 12px;
+    overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
   .hello { display: flex; align-items: flex-end; gap: 10px; flex: none; height: 112px; }
   #home .bot { width: 100px; height: 128px; }
   .label { flex: none; display: flex; align-items: center; }
   .label span { font-size: 17px; font-weight: 600; color: var(--navy); background: rgba(247,251,255,.88); padding: 4px 16px; border-radius: 999px; box-shadow: var(--sh-1); }
   .cats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; flex: none; }
   .cats .tile { height: 186px; }
-  .picks { flex: 1; min-height: 150px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .picks { flex: 1; min-height: 170px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 
   /* แถบเมนูล่าง */
   .dock { position: relative; z-index: 3; flex: none; display: flex; gap: 6px; margin: 0 18px 14px; padding: 6px; border-radius: 24px; }
