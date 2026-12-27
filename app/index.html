@@ -434,6 +434,195 @@
   .qrbig { width: 300px; height: 300px; background: #fff; padding: 14px; border-radius: 16px; box-shadow: var(--sh-1); border: 1px solid var(--line); }
   .qrbig svg { width: 100%; height: 100%; display: block; }
 
+  /* ---------- จอมือถือแนวตั้ง: จัดหน้าใหม่ให้พอดีจอ การทำงานเหมือนบน iPad ---------- */
+  @media (max-width: 760px) {
+    :root { --waves: clamp(64px, 11vh, 100px); --r-lg: 18px; }
+    .poster { width: 96px; border-radius: 8px; }
+    .poster.p1 { left: 3%; top: 4%; } .poster.p2 { right: 3%; top: 5%; }
+    .boat.sail { width: 64px; } .boat.longtail { width: 84px; }
+    .obj.surf { width: 54px; } .obj.ball { width: 40px; right: calc(3% + 50px); } .obj.shell { width: 56px; }
+
+    .topbar { margin: calc(8px + env(safe-area-inset-top)) 10px 0; padding: 6px; gap: 8px; min-height: 56px; }
+    .brand { gap: 8px; padding: 0; min-width: 0; }
+    .brand .mark { width: 38px; height: 38px; }
+    .brand b { font-size: 13.5px; line-height: 1.25; }
+    .brand small { display: none; }
+    .pagehead { gap: 8px; padding-left: 0; min-width: 0; }
+    .pagehead h1 { font-size: 19px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pagehead .count { font-size: 12.5px; padding: 2px 9px; white-space: nowrap; }
+    .iconbtn { width: 44px; height: 44px; border-radius: 14px; }
+    .iconbtn .ico { width: 28px; height: 28px; }
+    .flags { gap: 2px; padding: 3px; border-radius: 13px; flex: none; }
+    .flags > .ico { display: none; }
+    .flag { height: 38px; padding: 0 6px; border-radius: 10px; }
+    .flag svg { width: 30px; height: 20px; }
+    .flag span { display: none; }
+
+    .dock { margin: 0 8px calc(8px + env(safe-area-inset-bottom)); gap: 2px; border-radius: 20px; }
+    .dock button { flex-direction: column; gap: 1px; height: 58px; font-size: 11.5px; border-radius: 15px; white-space: nowrap; }
+    .dock button .ico { width: 28px; height: 28px; }
+    .dock .pill { height: 58px; border-radius: 15px; }
+
+    .primary { min-height: 50px; font-size: 17px; padding: 0 22px; }
+    .primary .ico { width: 32px; height: 32px; }
+    .secondary { min-height: 50px; font-size: 16px; padding: 0 18px; }
+    .secondary .ico { width: 26px; height: 26px; }
+    .tile .cap { padding: 10px 11px; }
+    .tile .cap b { font-size: 16px; }
+    .tile .cap small { font-size: 12.5px; }
+    .tile .num { width: 28px; height: 28px; font-size: 13px; right: 8px; top: 8px; }
+    .tile .star { left: 8px; top: 8px; font-size: 12px; padding: 3px 9px 3px 4px; }
+    .tile .star .ico { width: 20px; height: 20px; }
+    .tile .ph .ico { width: 52px; height: 52px; }
+
+    /* หน้าเริ่มระบบ */
+    #boot { padding: 16px 16px calc(var(--waves) * .6); }
+    .bootcard { width: 100%; max-width: 420px; padding: 24px 20px 26px; gap: 14px; }
+    .bootcard .logo { width: 230px; }
+    .bootcard .sitename { font-size: 20px; }
+    .bootcard .staff { font-size: 14px; padding: 10px 12px; }
+    .bootcard .staff .ico { width: 32px; height: 32px; }
+    .primary.xl { min-height: 56px; min-width: 0; width: 100%; font-size: 18px; }
+
+    /* หน้าต้อนรับ */
+    #attract { padding-bottom: calc(var(--waves) * .5); }
+    .atop { padding: calc(10px + env(safe-area-inset-top)) 10px 0; gap: 8px; }
+    .brandpill { padding: 5px 12px 5px 5px; gap: 7px; min-width: 0; }
+    .brandpill .mark { width: 34px; height: 34px; }
+    .brandpill b { font-size: 12.5px; line-height: 1.25; }
+    .camdot { display: none !important; }
+    .attract-row { flex-direction: column; justify-content: center; gap: 0; padding: 0 14px; }
+    #attract .bot { width: 150px; height: 196px; margin-bottom: -10px; z-index: 1; }
+    .hero { width: 100%; max-width: 440px; padding: 20px 20px 22px; border-radius: 24px; }
+    .hero .kicker { font-size: 14px; }
+    .hero h1 { font-size: 40px; }
+    .hero .sub { font-size: 15.5px; }
+    .hero .greet { font-size: 16px; margin-top: 12px; }
+    .ctarow { flex-direction: column; align-items: stretch; gap: 10px; margin-top: 18px; }
+    .tapcta, .tapcta .primary, .ctarow .secondary { width: 100%; }
+
+    /* หน้าแนะนำเต็มจอ */
+    .introtop { padding: calc(12px + env(safe-area-inset-top)) 12px 12px; }
+    .roundbtn { width: 46px; height: 46px; }
+    .roundbtn .ico { width: 28px; height: 28px; }
+    #introSpeak { margin-right: 8px !important; }
+    .introbody { padding: 0 16px calc(16px + env(safe-area-inset-bottom)); gap: 9px; min-height: 0; overflow-y: auto; }
+    .chiprow { gap: 6px; flex-wrap: wrap; }
+    .pillchip { font-size: 13.5px; padding: 3px 12px 3px 4px; }
+    .pillchip .ico { width: 26px; height: 26px; }
+    .introbody h1 { font-size: 32px; }
+    .introbody .area { font-size: 15px; }
+    .introbody .area .ico { width: 24px; height: 24px; }
+    .introbody .desc { font-size: 15.5px; line-height: 1.55; }
+    .ifacts { gap: 8px; }
+    .ifact { padding: 9px 12px; border-radius: 14px; }
+    .ifact b { font-size: 12.5px; } .ifact b .ico { width: 22px; height: 22px; }
+    .ifact span { font-size: 15px; }
+    .ibtns { flex-wrap: wrap; gap: 8px; }
+    .ibtn { height: 50px; font-size: 16px; padding: 0 16px 0 12px; }
+    .ibtn .ico { width: 28px; height: 28px; }
+    .ibtn.hl { min-width: 0; flex: 1 1 100%; }
+
+    /* หน้าหลัก */
+    .main { gap: 9px; padding: 8px 10px 10px; }
+    .hello { height: 86px; gap: 6px; }
+    #home .bot { width: 66px; height: 86px; }
+    .bubble { padding: 9px 14px; border-radius: 18px 18px 18px 5px; flex: 1; min-width: 0; }
+    .bubble h2 { font-size: 17px; }
+    .bubble p { font-size: 13.5px; }
+    .label span { font-size: 14px; padding: 3px 12px; }
+    .cats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .cats .tile { height: 116px; }
+    .tile.illu .cap { gap: 4px; padding: 6px 7px; }
+    .tile.illu .cap .ico { width: 26px; height: 26px; }
+    .tile.illu .cap b { font-size: 13.5px; line-height: 1.2; }
+    .picks { flex: none; min-height: 0; grid-template-columns: repeat(2, 1fr); grid-auto-rows: 168px; gap: 8px; }
+
+    /* หน้ารายการ */
+    .tabs { gap: 6px; padding: 8px 10px 0; overflow-x: auto; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab { flex: none; height: 40px; font-size: 14px; padding: 0 13px 0 6px; }
+    .tab .ico { width: 26px; height: 26px; }
+    .grid { padding: 10px; gap: 9px; grid-template-columns: repeat(2, 1fr); grid-template-rows: none; grid-auto-rows: 214px; align-content: start; }
+    .grid.scroll { grid-auto-rows: 214px; }
+    .grid.single { grid-template-columns: 1fr; grid-auto-rows: 300px; }
+
+    /* หน้ารายละเอียด: รูปด้านบน ข้อความเลื่อนต่อด้านล่าง */
+    .det { display: flex; flex-direction: column; gap: 10px; padding: 10px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .dpic { flex: none; height: 38vh; min-height: 200px; max-height: 340px; border-radius: 20px; }
+    .dpic .ph .ico { width: 90px; height: 90px; }
+    .dpanel { flex: none; overflow: visible; padding: 14px 14px 16px; gap: 9px; border-radius: 20px; }
+    .dhead { flex-wrap: wrap; gap: 8px; }
+    .chip { font-size: 13px; }
+    .chip .ico { width: 24px; height: 24px; }
+    .speakrow { gap: 6px; }
+    .speakbtn { height: 40px; font-size: 13px; padding: 0 12px 0 6px; }
+    .speakbtn .ico { width: 26px; height: 26px; }
+    .dpanel h1 { font-size: 25px; }
+    .area { font-size: 13.5px; }
+    .area .ico { width: 20px; height: 20px; }
+    .dpanel .desc { font-size: 16px; line-height: 1.6; }
+    .facts { grid-template-columns: 1fr !important; gap: 8px; }
+    .fact .ico { width: 30px; height: 30px; }
+    .fact b { font-size: 12.5px; } .fact span { font-size: 14.5px; }
+    .qr { margin-top: 4px; gap: 12px; padding: 10px; }
+    .qr .code { width: 118px; height: 118px; padding: 7px; border-radius: 10px; }
+    .qr p { font-size: 13.5px; line-height: 1.5; }
+    .qr p b { font-size: 16px; gap: 6px; } .qr p b .ico { width: 28px; height: 28px; }
+
+    /* แผนที่: แผนที่ด้านบน รายชื่อเลื่อนด้านล่าง */
+    .mapwrap { flex-direction: column; gap: 10px; padding: 10px; }
+    .mapcard { flex: 1 1 auto; min-height: 300px; border-radius: 20px; container-type: size; }
+    .terrain { height: auto; width: min(94cqw, calc((100cqh - 96px) * 1447 / 1800)); top: calc(50% + 4px); }
+    .pin .body { width: 28px; height: 28px; }
+    .pin .body span { font-size: 12px; }
+    .offmap { left: 8px; top: 8px !important; min-height: 40px; padding: 4px 10px 4px 6px; font-size: 12px; gap: 6px; }
+    .offmap em { width: 22px; height: 22px; font-size: 11px; }
+    .offmap small { font-size: 11px; }
+    .mapnote { left: 8px; right: 8px; bottom: 8px; font-size: 11px; border-radius: 12px; }
+    .maplist { width: auto; flex: 0 0 34%; border-radius: 20px; padding: 6px; display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 2px; }
+    .maplist button { min-height: 40px; font-size: 13.5px; gap: 8px; padding: 4px 6px; }
+    .maplist button em { width: 26px; height: 26px; font-size: 12px; }
+
+    /* ข้อมูลเกาะ */
+    .infogrid { grid-template-columns: 1fr; padding: 10px; gap: 10px; }
+    .infocard { padding: 14px; gap: 12px; border-radius: 18px; }
+    .infocard .ic { width: 48px; height: 48px; }
+    .infocard .ic .ico { width: 34px; height: 34px; }
+    .infocard .ic .ico.sos { width: 32px; height: 32px; font-size: 11px; }
+    .infocard h3 { font-size: 17px; }
+    .infocard p { font-size: 14.5px; }
+    .infocard.credits ul { columns: 1; font-size: 13px; }
+    .infocard.credits .lic { font-size: 12px; overflow-wrap: anywhere; }
+
+    /* PIN และตั้งค่า */
+    .pinbox { padding: 20px 18px; }
+    .keys { grid-template-columns: repeat(3, 68px); gap: 10px; }
+    .keys button { height: 58px; }
+    .setbar { padding: calc(10px + env(safe-area-inset-top)) 12px 10px; font-size: 16px; }
+    .setbar .ico { width: 28px; height: 28px; }
+    .setbar button { height: 42px; font-size: 14px; }
+    .opts { padding: 12px 10px calc(16px + env(safe-area-inset-bottom)); gap: 8px; }
+    .opts > * { flex-shrink: 0; }
+    .opt { flex-wrap: wrap; gap: 8px 12px; padding: 10px 14px; font-size: 15.5px; min-height: 54px; }
+    .opt > div:first-child { flex: 1 1 160px; }
+    .opt select, .opt input[type=text] { font-size: 16px; max-width: 100%; }
+    .opt input[type=text] { flex: 1 1 100%; width: 100%; }
+    .opt input[type=range] { width: 100%; flex: 1 1 100%; }
+    .opt .row2 { flex: 1 1 100%; }
+    .opt .row2 select { flex: 1; min-width: 0; }
+    .camtest { flex-direction: column; align-items: stretch; font-size: 14px; padding: 12px; }
+    .camtest video { width: 100%; height: 160px; }
+    .savebtn { align-self: stretch; }
+
+    /* QR เต็มจอ */
+    .qrsheet { width: calc(100% - 28px); padding: 20px 18px; gap: 12px; }
+    .qrsheet h3 { font-size: 19px; }
+    .qrsheet h3 .ico { width: 30px; height: 30px; }
+    .qrsheet p { font-size: 14.5px; }
+    .qrbig { width: min(260px, 70vw); height: min(260px, 70vw); padding: 10px; }
+  }
+
   /* ฉบับร่างให้ลูกค้าดู: ซ่อนหุ่น */
   body.draft .bot { display: none !important; }
   /* หน้าถูกซ่อน: หยุดแอนิเมชัน */
