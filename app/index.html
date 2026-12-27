@@ -1297,7 +1297,7 @@ function readPlace(d, isAct) {
   parts.push(`${t("tip")}: ${tx.tip}.`);
   // อ่านขีดช่วงเดือนให้เป็นคำ ไม่ให้เครื่องอ่านว่า "ขีด"
   const dash = lang === "th" ? " ถึง " : " to ";
-  say(parts.map((text) => ({ text: text.replace(/\s*[–—-]\s*/g, dash), lang })));
+  say(parts.map((text) => ({ text: text.replace(/\s*[–—]\s*|\s+-\s+/g, dash), lang })));
 }
 function readLater(d, isAct) { clearTimeout(readTimer); readTimer = setTimeout(() => readPlace(d, isAct), 450); }
 
