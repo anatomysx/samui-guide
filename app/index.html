@@ -903,10 +903,17 @@ function placePill(nav) {
 }
 function navTo(id) {
   if (id === "settings") return openPin();
-  if (id === "activities") { listMode = { type: "act" }; return go("list"); }
+  if (id === "activities") { listMode = { type: "act" }; go("list"); return sayLater([catLine("act", t("activities"))]); }
   go(id);
+  if (id === "home") sayTap("home-hello");
+  else if (id === "map") sayTap("tap-map");
+  else if (id === "info") sayTap("tap-info");
 }
-function setLang(l) { if (l !== lang) { lang = l; render(screen); } }
+function setLang(l) {
+  if (l === lang) return;
+  lang = l; render(screen);
+  if (screen !== "detail" && screen !== "intro") sayTap("lang");
+}
 document.addEventListener("click", (e) => { const g = e.target.closest("[data-go]"); if (g) go(g.dataset.go); });
 
 // ---------- มาสคอต ----------
@@ -960,7 +967,7 @@ function renderHome() {
     cats.appendChild(tile({
       img: c.img, icon: c.id, delay: .06 + i * .04, extra: "illu",
       cap: `${ico(c.id)}<b>${esc(c.label)}</b>`,
-      onClick: () => { listMode = c.id === "act" ? { type: "act" } : { type: "cat", id: c.id }; go("list"); sayLater(c.label); },
+      onClick: () => { listMode = c.id === "act" ? { type: "act" } : { type: "cat", id: c.id }; go("list"); sayLater([catLine(c.id, c.label)]); },
     }));
   });
   // สถานที่แนะนำหลายการ์ด: ใบแรกคือสถานที่แนะนำของลูกค้า (FEATURED_ID) ที่เหลือแก้ได้ใน HOME_PICKS (data.js)
@@ -981,6 +988,7 @@ function renderHome() {
 
 // ---------- หน้าแนะนำเต็มจอ ----------
 function featuredPlace() { return PLACES.find((x) => x.id === FEATURED_ID) || PLACES[0]; }
+let introLead = false;
 function renderIntro() {
   const p = featuredPlace(), tx = p[lang];
   const cat = CATEGORIES.find((c) => c.id === p.cats[0]);
@@ -999,15 +1007,17 @@ function renderIntro() {
   $("iAll").innerHTML = ico("grid", "lift") + `<span>${esc(t("introAll"))}</span>`;
   $("iBack2").innerHTML = ico("back", "nudge") + `<span>${esc(t("backLong"))}</span>`;
   $("introSpeak").innerHTML = ico("speaker");
-  readLater(p);
+  readLater(p, false, introLead ? "tap-start" : null);
+  introLead = false;
 }
 $("introSpeak").addEventListener("click", () => { if (isSpeaking) stopSpeak(); else readPlace(featuredPlace()); });
 $("introBack").addEventListener("click", () => goAttract());
 $("iBack2").addEventListener("click", () => goAttract());
-$("iAll").addEventListener("click", () => go("home"));
+$("iAll").addEventListener("click", () => { go("home"); sayTap("home-hello"); });
 $("iQr").addEventListener("click", () => openQr(featuredPlace()));
 
 function openQr(p) {
+  sayTap("tap-qr");
   $("qrmTitle").textContent = p[lang].name;
   const qr = qrcode(0, "M");
   qr.addData(mapUrl(p.map));
@@ -1038,7 +1048,7 @@ function renderList() {
       b.className = "tab" + (c.id === listMode.id ? " on" : "");
       b.innerHTML = ico(c.id, "lift") + "<span></span>";
       b.lastChild.textContent = c[lang];
-      b.addEventListener("click", () => { listMode = { type: "cat", id: c.id }; renderList(); renderChrome(); say([{ text: c[lang], lang }]); });
+      b.addEventListener("click", () => { listMode = { type: "cat", id: c.id }; renderList(); renderChrome(); say([catLine(c.id, c[lang])]); });
       tabs.appendChild(b);
     });
     items = PLACES.filter((p) => p.cats.includes(listMode.id)).map((p) => ({ kind: "place", data: p }));
@@ -1180,9 +1190,9 @@ function resetIdle() {
 }
 function goAttract() { lang = settings.lang; $("qrModal").classList.remove("on"); go("attract"); }
 document.addEventListener("pointerdown", resetIdle, true);
-$("attract").addEventListener("click", () => { $("greetLine").classList.remove("on"); go("intro"); });
+$("attract").addEventListener("click", () => { $("greetLine").classList.remove("on"); introLead = true; go("intro"); });
 // ทางลัดเข้าหน้าหลักจากหน้าต้อนรับ (ลำดับเดิม แตะ -> หน้าแนะนำ ยังอยู่)
-$("toHome").addEventListener("click", (e) => { e.stopPropagation(); $("greetLine").classList.remove("on"); go("home"); });
+$("toHome").addEventListener("click", (e) => { e.stopPropagation(); $("greetLine").classList.remove("on"); go("home"); sayTap("home-hello"); });
 
 // ---------- กล้องจับคนผ่าน (ประมวลผลในเครื่อง ไม่บันทึกภาพ) ----------
 let camStream = null, prevFrame = null, hitStreak = 0, lastGreet = 0, motionLevel = 0;
@@ -1234,7 +1244,9 @@ function greet() {
   g.classList.remove("on"); void g.offsetWidth; g.classList.add("on");
   botDo("wave", 2200); botDo("hop", 700); botDo("glad", 2500);
   sfx("greet");
-  const th = { text: settings.msgTh, lang: "th" }, en = { text: settings.msgEn, lang: "en" };
+  const same = (a, b) => a.replace(/[^\p{L}\p{N}]/gu, "").toLowerCase() === b.replace(/[^\p{L}\p{N}]/gu, "").toLowerCase();
+  const th = line(same(settings.msgTh, DEFAULTS.msgTh) ? "greet" : null, settings.msgTh, "th");
+  const en = line(same(settings.msgEn, DEFAULTS.msgEn) ? "greet" : null, settings.msgEn, "en");
   setTimeout(() => say(settings.greetMode === "th" ? [th] : settings.greetMode === "en" ? [en] : [th, en]), 450);
   clearTimeout(greet.t);
   greet.t = setTimeout(() => g.classList.remove("on"), 6000);
@@ -1270,42 +1282,91 @@ function setSpeaking(on) {
   document.body.classList.toggle("speaking", on);
   bots.forEach((b) => b.classList.toggle("talk", on));
 }
-// parts = [{ text, lang }] อ่านต่อกันตามลำดับ
+// เสียงพากย์ที่อัดไว้อยู่ใน voice/th และ voice/en ตั้งชื่อตามสคริปต์เสียง
+// ถ้าไฟล์ไหนไม่มีหรือเปิดไม่ได้ จะใช้เสียงในตัว iPad อ่านข้อความแทน
+const vo = new Audio();
+vo.preload = "auto";
+const SILENT_WAV = "data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA=="; // เงียบ 0.1 วินาที
+
+// parts = [{ key, text, lang }] เล่นต่อกันตามลำดับ (text เป็นข้อความเดียวหรือหลายท่อนก็ได้)
 function say(parts, opts = {}) {
   const st = { ...settings, ...opts };
-  if (!synth || !st.voice || !parts.length) return;
-  synth.cancel();
+  if (!st.voice || !parts.length) return;
+  haltOutput();
   const token = ++speakToken;
   setSpeaking(true);
-  parts.forEach((p, i) => {
-    const u = new SpeechSynthesisUtterance(p.text);
+  const next = (i) => {
+    if (token !== speakToken) return;
+    if (i >= parts.length) { setSpeaking(false); return; }
+    const p = parts[i], done = () => next(i + 1);
+    if (p.key && !st.ttsOnly) playClip(p, st, token, done, () => speakTts(p, st, token, done));
+    else speakTts(p, st, token, done);
+  };
+  next(0);
+}
+function playClip(p, st, token, done, fallback) {
+  let settled = false;
+  const finish = (fn) => { if (settled || token !== speakToken) return; settled = true; vo.onended = vo.onerror = null; fn(); };
+  vo.onended = () => finish(done);
+  vo.onerror = () => finish(fallback);
+  vo.src = `voice/${p.lang}/${p.key}.mp3`;
+  vo.volume = st.vol;
+  const pr = vo.play();
+  if (pr && pr.catch) pr.catch(() => finish(fallback));
+}
+function speakTts(p, st, token, done) {
+  const texts = [].concat(p.text || []).filter(Boolean);
+  if (!synth || !texts.length) { done(); return; }
+  texts.forEach((text, i) => {
+    const u = new SpeechSynthesisUtterance(text);
     u.lang = p.lang === "th" ? "th-TH" : "en-US";
     const v = pickVoice(p.lang, p.lang === "th" ? st.voiceTh : st.voiceEn);
     if (v) u.voice = v;
     u.volume = st.vol; u.rate = st.rate;
-    if (i === parts.length - 1) u.onend = u.onerror = () => { if (token === speakToken) setSpeaking(false); };
+    if (i === texts.length - 1) u.onend = u.onerror = () => { if (token === speakToken) done(); };
     synth.speak(u);
   });
 }
-function stopSpeak() { clearTimeout(readTimer); speakToken++; if (synth) synth.cancel(); setSpeaking(false); }
+function haltOutput() {
+  if (synth) synth.cancel();
+  vo.onended = vo.onerror = null;
+  try { vo.pause(); } catch { /* ไม่มีอะไรเล่นอยู่ */ }
+}
+function stopSpeak() { clearTimeout(readTimer); speakToken++; haltOutput(); setSpeaking(false); }
 // พูดหลังเปลี่ยนหน้าเสร็จ
-function sayLater(text) { clearTimeout(readTimer); readTimer = setTimeout(() => say([{ text, lang }]), 380); }
-function readPlace(d, isAct) {
+function sayLater(parts) { clearTimeout(readTimer); readTimer = setTimeout(() => say(parts), 380); }
+function line(key, text, l = lang) { return { key, text, lang: l }; }
+function catLine(id, label) { return line("cat-" + id, label); }
+// ประโยคสั้นตอนกดปุ่ม (ใช้ตอนไม่มีไฟล์เสียง)
+const TAP_TEXT = {
+  th: { "tap-start": "วันนี้น้องขอแนะนำที่นี่ค่ะ", "tap-map": "นี่คือแผนที่เกาะสมุยค่ะ แตะหมุดเพื่อดูแต่ละที่ได้เลยค่ะ",
+    "tap-info": "ข้อมูลน่ารู้ของเกาะสมุยค่ะ มีเบอร์ฉุกเฉินด้วยนะคะ", "tap-qr": "เปิดกล้องมือถือ สแกน QR นี้ แล้วนำทางด้วย Google Maps ได้เลยค่ะ",
+    lang: "เปลี่ยนเป็นภาษาไทยแล้วค่ะ", "home-hello": "สวัสดีค่ะ! น้องสมุยเกตเวย์ อยากไปเที่ยวแบบไหน เลือกหมวดได้เลยค่ะ" },
+  en: { "tap-start": "Here's my top pick for you today.", "tap-map": "This is the map of Koh Samui. Tap a pin to see each place.",
+    "tap-info": "Useful information about Koh Samui, including emergency numbers.", "tap-qr": "Scan this QR code with your phone camera to get directions in Google Maps.",
+    lang: "Switched to English.", "home-hello": "Hello! I'm Samui Gateway. Where would you like to go? Pick a category." },
+};
+function tapLine(key, l = lang) { return line(key, TAP_TEXT[l][key], l); }
+function sayTap(key) { sayLater([tapLine(key)]); }
+function placeParts(d, isAct) {
   const tx = d[lang];
-  const parts = [tx.name + ".", tx.desc];
-  if (!isAct) parts.push(`${t("best")}: ${tx.best}.`);
-  parts.push(`${t("tip")}: ${tx.tip}.`);
+  const texts = [tx.name + ".", tx.desc];
+  if (!isAct) texts.push(`${t("best")}: ${tx.best}.`);
+  texts.push(`${t("tip")}: ${tx.tip}.`);
   // อ่านขีดช่วงเดือนให้เป็นคำ ไม่ให้เครื่องอ่านว่า "ขีด"
   const dash = lang === "th" ? " ถึง " : " to ";
-  say(parts.map((text) => ({ text: text.replace(/\s*[–—]\s*|\s+-\s+/g, dash), lang })));
+  const key = isAct ? "act-" + d.id : "place-" + String(d.id).padStart(2, "0");
+  return line(key, texts.map((x) => x.replace(/\s*[–—]\s*|\s+-\s+/g, dash)));
 }
-function readLater(d, isAct) { clearTimeout(readTimer); readTimer = setTimeout(() => readPlace(d, isAct), 450); }
+function readPlace(d, isAct, leadKey) { say(leadKey ? [tapLine(leadKey), placeParts(d, isAct)] : [placeParts(d, isAct)]); }
+function readLater(d, isAct, leadKey) { clearTimeout(readTimer); readTimer = setTimeout(() => readPlace(d, isAct, leadKey), 450); }
 
 let actx = null;
 function unlockAudio() {
   try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch { actx = null; }
   // iPad ยอมให้เว็บพูดได้ก็ต่อเมื่อเคยพูดหลังการแตะครั้งแรก จึงพูดเสียงเงียบไว้ 1 ครั้ง
   if (synth) { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; synth.speak(u); }
+  try { vo.src = SILENT_WAV; const pr = vo.play(); if (pr && pr.catch) pr.catch(() => {}); } catch { /* ข้าม */ }
 }
 function tone(freq, dur, gain, when = 0, type = "sine") {
   const t0 = actx.currentTime + when;
