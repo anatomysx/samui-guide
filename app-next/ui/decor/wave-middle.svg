@@ -1,6 +1,0 @@
-<svg preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" width="1440" height="260" viewBox="0 0 1440 260">
-<defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#83DFEB"/><stop offset=".5" stop-color="#4DCADA"/><stop offset="1" stop-color="#229DBD"/></linearGradient></defs>
-<path fill="url(#sea)" d="M0 144 C84 144 120 115 196 102 C286 84 323 125 400 140 C503 161 561 113 661 108 C766 103 823 148 908 149 C1014 150 1061 92 1154 96 C1268 101 1307 144 1440 144 V260 H0Z"/>
-<path fill="#E9FCFF" opacity=".21" d="M0 144 C84 144 120 115 196 102 C286 84 323 125 400 140 C503 161 561 113 661 108 C766 103 823 148 908 149 C1014 150 1061 92 1154 96 C1268 101 1307 144 1440 144 C1315 151 1242 115 1152 112 C1059 109 1015 162 908 164 C811 165 763 124 660 123 C562 122 507 179 399 152 C312 131 281 100 197 114 C116 127 82 151 0 144Z"/>
-<path fill="none" stroke="#C5FAFF" stroke-opacity=".65" stroke-width="2" stroke-linecap="round" d="M95 168 Q158 140 215 139 M435 170 Q470 174 511 165 M780 153 Q830 172 885 172 M1045 144 Q1099 119 1140 121 M1267 162 Q1317 174 1370 175"/>
-</svg>

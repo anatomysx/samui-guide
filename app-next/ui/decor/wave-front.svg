@@ -1,7 +1,0 @@
-<svg preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" width="1440" height="260" viewBox="0 0 1440 260">
-<defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#53B8DB"/><stop offset=".46" stop-color="#2F9DCE"/><stop offset="1" stop-color="#166CAB"/></linearGradient></defs>
-<path fill="url(#sea)" d="M0 188 C107 188 136 148 245 146 C354 141 406 198 518 202 C625 206 681 157 783 157 C885 157 936 196 1038 193 C1146 189 1195 137 1289 145 C1365 152 1390 188 1440 188 V260 H0Z"/>
-<path fill="none" stroke="#DFF8FF" stroke-width="4" stroke-opacity=".72" stroke-linecap="round" d="M0 188 C107 188 136 148 245 146 C354 141 406 198 518 202 C625 206 681 157 783 157 C885 157 936 196 1038 193 C1146 189 1195 137 1289 145 C1365 152 1390 188 1440 188"/>
-<path fill="none" stroke="#A7E5F7" stroke-width="2.5" stroke-opacity=".55" stroke-linecap="round" d="M123 187 Q180 163 228 166 M301 172 q44 7 87 29 M592 215 q41-10 89-35 M748 177 q51-8 102 6 M1098 205 q51-15 95-39 M1282 166 q40-1 69 17"/>
-<g fill="#DEF7FC" opacity=".65"><circle cx="95" cy="184" r="2"/><circle cx="117" cy="176" r="1.5"/><circle cx="553" cy="207" r="2"/><circle cx="710" cy="175" r="1.5"/><circle cx="1221" cy="166" r="2.5"/></g>
-</svg>
