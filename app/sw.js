@@ -1,6 +1,6 @@
 // เก็บไฟล์ของตู้ไว้ในเครื่อง iPad เพื่อให้เปิดได้แม้อินเทอร์เน็ตหลุด
 // แก้ไฟล์ใดๆ แล้วให้เปลี่ยนเลขเวอร์ชันนี้ เครื่องจะโหลดชุดใหม่เอง
-const CACHE = "samui-kiosk-v14";
+const CACHE = "samui-kiosk-v15";
 const FILES = [
   "./",
   "index.html",
@@ -156,6 +156,18 @@ const FILES = [
   "ui/icons/camera.webp",
   "ui/icons/globe.webp",
   "ui/icons/play.webp",
+  "ui/map-thumbs/p01.webp",
+  "ui/map-thumbs/p02.webp",
+  "ui/map-thumbs/p03.webp",
+  "ui/map-thumbs/p04.webp",
+  "ui/map-thumbs/p05.webp",
+  "ui/map-thumbs/p06.webp",
+  "ui/map-thumbs/p07.webp",
+  "ui/map-thumbs/p08.webp",
+  "ui/map-thumbs/p09.webp",
+  "ui/map-thumbs/p10.webp",
+  "ui/map-thumbs/p11.webp",
+  "ui/map-thumbs/p12.webp",
 ];
 
 self.addEventListener("install", (e) => {

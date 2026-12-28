@@ -434,6 +434,77 @@
   .qrbig { width: 300px; height: 300px; background: #fff; padding: 14px; border-radius: 16px; box-shadow: var(--sh-1); border: 1px solid var(--line); }
   .qrbig svg { width: 100%; height: 100%; display: block; }
 
+
+  /* ---------- Discover UI v2: การ์ดแนะนำเรียงลำดับ + หมุดรูปบนแผนที่ ---------- */
+  :root { --gold: #F7D89A; }
+  .label.trend { gap: 10px; }
+  .trendtitle { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 700; color: var(--navy); padding: 4px 14px 4px 5px; background: rgba(247,251,255,.94); border-radius: 999px; box-shadow: var(--sh-1); }
+  .trendtitle .ico { width: 30px; height: 30px; }
+  .picks { grid-template-columns: 1.28fr repeat(3, 1fr); gap: 12px; }
+  .picks .tile { border: 2px solid rgba(255,255,255,.9); border-radius: 20px; }
+  .picks .tile.top { border-color: var(--gold); box-shadow: 0 2px 0 1px #fff2ce, var(--sh-2); }
+  .picks .tile::after { display: none; }
+  .picks .tile .cap { padding: 28px 44px 14px 12px; background: linear-gradient(0deg, rgba(8,33,57,.96), rgba(8,33,57,.72) 52%, rgba(8,33,57,0)); }
+  .picks .tile .cap b { font-size: 19px; line-height: 1.25; }
+  .picks .tile .cap small { font-size: 13px; color: #d8e8f3; opacity: 1; }
+  .rank { position: absolute; z-index: 2; left: 10px; top: 10px; display: flex; align-items: center; gap: 6px; color: #fff; background: #12395c; border: 1px solid rgba(255,255,255,.82);
+    border-radius: 12px; padding: 5px 9px; font-size: 12px; font-weight: 600; box-shadow: 0 3px 9px rgba(6,38,60,.33); }
+  .rank strong { font-size: 21px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .tile.top .rank { color: #173c5c; background: linear-gradient(#fff7df, #f5d292); border-color: #fff5d0; }
+  .cardarrow { position: absolute; z-index: 2; right: 10px; bottom: 13px; width: 28px; height: 28px; border-radius: 50%; background: var(--white); color: var(--navy);
+    display: grid; place-items: center; box-shadow: 0 2px 8px rgba(0,0,0,.14); }
+  .cardarrow svg { width: 16px; height: 16px; stroke-width: 2.4; }
+
+  .mapcard { background: radial-gradient(ellipse at 49% 45%, #67cee8 0%, #42a9d8 55%, #237eb9 100%); }
+  .mapcard .terrain { height: 88%; top: 52%; }
+  .mapcard .terrain > img { filter: drop-shadow(0 8px 12px rgba(10,96,133,.24)); }
+  .pplayer { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+  .pplayer svg.leads { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ppin { --pw: 64px; --ph: 54px; position: absolute; width: var(--pw); height: var(--ph); padding: 0; border: 2px solid #fff; background: var(--navy); border-radius: 11px;
+    box-shadow: 0 3px 9px rgba(7,52,80,.44); pointer-events: auto; transition: box-shadow .15s, transform .15s; animation: rise .45s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: var(--d, 0s); }
+  .ppin img, .thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; display: block; }
+  .num2 { position: absolute; top: -6px; left: -6px; width: 25px; height: 25px; display: grid; place-items: center; border-radius: 50%; background: #173e65; border: 2px solid #fff;
+    color: #fff; font-size: 11px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; box-shadow: 0 2px 5px rgba(6,37,59,.27); }
+  .ppin.on, .ppin:active, .ppin:focus-visible { outline: 2px solid #ffe19c; outline-offset: 2px; z-index: 10; transform: translateY(-3px); box-shadow: 0 7px 14px rgba(7,43,71,.63); }
+  .mapbadge { position: absolute; z-index: 5; top: 12px; right: 14px; display: flex; align-items: center; gap: 6px; background: #fffef2; color: var(--navy); border-radius: 14px;
+    font-weight: 600; font-size: 12.5px; padding: 5px 12px 5px 5px; box-shadow: var(--sh-2); pointer-events: none; }
+  .mapbadge .ico { width: 29px; height: 29px; }
+  .maplist { width: 330px; padding: 11px; gap: 4px; }
+  .maplist .ltitle { font-size: 17px; font-weight: 700; padding: 7px 6px 8px; color: var(--navy); }
+  .maplist button { gap: 12px; min-height: 59px; padding: 7px 6px; flex: none; background: rgba(255,255,255,.4); border: 1px solid #e5eff6; border-radius: 14px; }
+  .maplist button.on { background: #d9efff; border-color: #6bbbe7; }
+  .thumb { width: 62px; height: 44px; flex: none; position: relative; margin-left: 5px; border-radius: 9px; background: var(--navy); }
+  .thumb img { border-radius: 9px; }
+  .rowtext { min-width: 0; flex: 1; text-align: left; }
+  .rowtext b { display: block; font-size: 15px; font-weight: 600; line-height: 1.25; color: var(--navy); }
+  .rowtext small { display: block; font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .rowarrow { color: var(--blue); padding-right: 3px; display: flex; }
+  .rowarrow svg { width: 18px; height: 18px; stroke-width: 2.4; }
+  .offmap.photo { border-radius: 15px; padding: 8px 12px 8px 8px; gap: 10px; max-width: 270px; z-index: 8; }
+  .offmap.photo b { font-size: 13px; }
+  .offmap.photo small { font-size: 11px; }
+  .offmap.photo .thumb { width: 54px; height: 41px; margin-left: 4px; }
+  .mapnote { max-width: calc(100% - 28px); font-size: 11.5px; background: rgba(11,65,105,.78); z-index: 4; }
+  @media (prefers-reduced-motion: reduce) { .ppin { transition: none; } }
+  @media (max-width: 760px) {
+    .picks { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 185px; }
+    .picks .tile .cap { padding: 24px 38px 10px 10px; }
+    .picks .tile .cap b { font-size: 15.5px; }
+    .trendtitle { font-size: 14px; } .trendtitle .ico { width: 24px; height: 24px; }
+    .rank { left: 8px; top: 8px; padding: 3px 7px; } .rank strong { font-size: 17px; }
+    .mapcard .terrain { top: calc(50% + 10px); }
+    .ppin { --pw: 46px; --ph: 38px; border-radius: 9px; }
+    .num2 { width: 20px; height: 20px; font-size: 9.5px; top: -5px; left: -5px; }
+    .mapbadge { top: 8px; right: 8px; font-size: 11px; padding: 3px 9px 3px 3px; } .mapbadge .ico { width: 22px; height: 22px; }
+    .maplist { width: auto; display: flex; padding: 6px; }
+    .maplist .ltitle { font-size: 14px; padding: 4px 6px; }
+    .maplist button { min-height: 50px; gap: 9px; padding: 4px; }
+    .thumb { width: 52px; height: 38px; }
+    .rowtext b { font-size: 13.5px; }
+    .offmap.photo { max-width: 200px; padding: 5px 8px 5px 5px; gap: 7px; }
+    .offmap.photo .thumb { width: 44px; height: 34px; }
+  }
+
   /* ---------- จอมือถือแนวตั้ง: จัดหน้าใหม่ให้พอดีจอ การทำงานเหมือนบน iPad ---------- */
   @media (max-width: 760px) {
     :root { --waves: clamp(64px, 11vh, 100px); --r-lg: 18px; }
@@ -580,8 +651,7 @@
     .offmap em { width: 22px; height: 22px; font-size: 11px; }
     .offmap small { font-size: 11px; }
     .mapnote { left: 8px; right: 8px; bottom: 8px; font-size: 11px; border-radius: 12px; }
-    .maplist { width: auto; flex: 0 0 34%; border-radius: 20px; padding: 6px; display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 2px; }
-    .maplist button { min-height: 40px; font-size: 13.5px; gap: 8px; padding: 4px 6px; }
+    .maplist { width: auto; flex: 0 0 34%; border-radius: 20px; padding: 6px; gap: 4px; }
     .maplist button em { width: 26px; height: 26px; font-size: 12px; }
 
     /* ข้อมูลเกาะ */
@@ -720,7 +790,7 @@
     </div>
     <div class="label"><span data-t="pickCat"></span></div>
     <div class="cats" id="cats"></div>
-    <div class="label"><span data-t="picksLabel"></span></div>
+    <div class="label trend"><span class="trendtitle" id="trendTitle"></span></div>
     <div class="picks" id="picks"></div>
   </div>
   <nav class="dock glass" data-nav></nav>
@@ -773,6 +843,8 @@
     <div class="mapcard">
       <div class="terrain"><img src="img/map-terrain.webp" alt=""><div class="pins" id="pins"></div></div>
       <div class="offmaps" id="offmaps"></div>
+      <div class="pplayer" id="ppLayer"></div>
+      <div class="mapbadge" id="mapBadge"></div>
       <div class="mapnote" data-t="mapNote"></div>
     </div>
     <div class="maplist glass" id="mapList"></div>
@@ -912,6 +984,7 @@ const ICON = {
   grid: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
   qr: '<rect x="3.5" y="3.5" width="6" height="6" rx="1"/><rect x="14.5" y="3.5" width="6" height="6" rx="1"/><rect x="3.5" y="14.5" width="6" height="6" rx="1"/><path d="M14.5 14.5h2v2M20.5 14.5v.01M18.5 18.5h2v2M14.5 20.5h2"/>',
   left: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  right: '<path d="M9 5l7 7-7 7"/>',
   speaker: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
   stopsq: '<rect x="6" y="6" width="12" height="12" rx="2.5"/>',
 };
@@ -933,7 +1006,7 @@ function ico(name, fx, extra) {
 
 const TEXT = {
   th: { tap: "แตะเพื่อเริ่มต้น", kicker: "ประตูประสบการณ์การท่องเที่ยว", heroTitle: "เกาะสมุย", heroSub: "ยินดีต้อนรับ แตะหน้าจอเพื่อดูที่เที่ยวและกิจกรรม",
-        pickCat: "เลือกหมวดหมู่", featured: "สถานที่แนะนำ", picksLabel: "สถานที่แนะนำ", topPick: "แนะนำที่สุด", goHome: "หน้าหลัก", see: "ดูรายละเอียด", back: "กลับ",
+        pickCat: "เลือกหมวดหมู่", featured: "สถานที่แนะนำ", picksLabel: "แนะนำช่วงนี้", topPick: "แนะนำ", explorer: "สำรวจรอบเกาะ", destCount: "{n} จุดหมายบนแผนที่", goHome: "หน้าหลัก", see: "ดูรายละเอียด", back: "กลับ",
         hello: "สวัสดีค่ะ! น้องสมุยเกตเวย์", helloLine: "อยากไปเที่ยวแบบไหน เลือกหมวดได้เลยค่ะ",
         activities: "กิจกรรม", activityTab: "กิจกรรมแนะนำ", items: "รายการ", places: "แห่ง",
         best: "ช่วงเวลาที่เหมาะ", tip: "คำแนะนำ", nophoto: "รอรูปจริง", introAll: "ดูที่เที่ยวทั้งหมด", scan: "สแกนนำทาง", backLong: "ย้อนกลับ", close: "ปิด", replay: "ฟังอีกครั้ง", stop: "หยุดเสียง",
@@ -941,7 +1014,7 @@ const TEXT = {
         nav: ["หน้าหลัก", "แผนที่", "กิจกรรม", "ข้อมูลเกาะ", "ตั้งค่า"],
         credits: "เครดิตภาพ", photoBy: "ภาพโดย", mapTitle: "แผนที่เกาะสมุย", mapNote: "ภูมิประเทศจริงจากข้อมูลความสูง Copernicus DEM · แตะหมุดเพื่อดูรายละเอียด", offmapKm: "ห่างไปราว {km} กม.", mapCredit: "แผนที่ภูมิประเทศ", infoTitle: "ข้อมูลเกาะสมุย" },
   en: { tap: "Tap to begin", kicker: "TRAVEL EXPERIENCE GATEWAY", heroTitle: "Koh Samui", heroSub: "Tap the screen to explore places and things to do.",
-        pickCat: "Choose a category", featured: "Recommended", picksLabel: "Recommended places", topPick: "Top pick", goHome: "Home", see: "View details", back: "Back",
+        pickCat: "Choose a category", featured: "Recommended", picksLabel: "Explore what's hot", topPick: "TOP PICK", explorer: "ISLAND EXPLORER", destCount: "{n} destinations", goHome: "Home", see: "View details", back: "Back",
         hello: "Hello! I'm Samui Gateway", helloLine: "Where would you like to go? Pick a category.",
         activities: "Activities", activityTab: "Things to do", items: "items", places: "places",
         best: "Best time to visit", tip: "Tip", nophoto: "Photo coming", introAll: "Explore all places", scan: "Scan for directions", backLong: "Back", close: "Close", replay: "Listen again", stop: "Stop",
@@ -1146,6 +1219,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 
 function renderHome() {
   $("helloTitle").textContent = t("hello");
+  $("trendTitle").innerHTML = ico("star") + `<span>${esc(t("picksLabel"))}</span>`;
   typeLine($("helloLine"), t("helloLine"));
   botDo("wave", 2200);
   const cats = $("cats");
@@ -1170,7 +1244,8 @@ function renderHome() {
       cap: `<b>${esc(p[lang].name)}</b><small>${esc(cat ? cat[lang] : "")}</small>`,
       onClick: () => openDetail({ kind: "place", data: p }),
     });
-    if (p.id === FEATURED_ID) el.insertAdjacentHTML("beforeend", `<span class="star">${ico("star")}<span>${esc(t("topPick"))}</span></span>`);
+    if (i === 0) el.classList.add("top");
+    el.insertAdjacentHTML("beforeend", `<span class="rank"><strong>${String(i + 1).padStart(2, "0")}</strong>${i === 0 ? esc(t("topPick")) : ""}</span><span class="cardarrow" aria-hidden="true">${ic("right")}</span>`);
     picks.appendChild(el);
   });
 }
@@ -1302,44 +1377,103 @@ $("detBack").addEventListener("click", () => {
   go(prevScreen === "detail" ? "home" : prevScreen);
 });
 
-// ---------- แผนที่ ----------
+// ---------- แผนที่: หมุดรูปภาพ วางหลบกันเอง มีเส้นชี้ไปยังพิกัดจริง ----------
+const num2 = (id) => String(id).padStart(2, "0");
+function thumbHTML(p) {
+  return `<img alt="" loading="lazy" src="ui/map-thumbs/p${num2(p.id)}.webp"><span class="num2">${num2(p.id)}</span>`;
+}
+function catName(p) { const c = CATEGORIES.find((x) => x.id === p.cats[0]); return c ? c[lang] : ""; }
 function renderMap() {
-  const pins = $("pins"), list = $("mapList"), off = $("offmaps"), B = MAP_BOUNDS;
-  pins.innerHTML = ""; list.innerHTML = ""; off.innerHTML = "";
-  PLACES.forEach((p, i) => {
-    let pin;
-    const ll = MAP_PINS[p.id], om = MAP_OFFMAP[p.id];
-    if (ll) {
-      const [lat, lon, opt = {}] = ll, [dx, dy] = opt.nudge || [0, 0];
-      pin = document.createElement("button");
-      pin.className = "pin";
-      pin.style.left = ((lon - B.w) / (B.e - B.w) * 100) + "%";
-      pin.style.top = ((B.n - lat) / (B.n - B.s) * 100) + "%";
-      pin.style.zIndex = Math.round((B.n - lat) * 1000);
-      pin.style.setProperty("--dx", dx + "px"); pin.style.setProperty("--dy", dy + "px");
-      pin.style.setProperty("--d", (.15 + i * .05) + "s");
-      const lead = dx || dy ? `<i class="lead" style="width:${Math.hypot(dx, dy - 6).toFixed(1)}px;transform:rotate(${Math.atan2(dy - 6, dx).toFixed(3)}rad)"></i>` : "";
-      pin.innerHTML = `${lead}<i class="dot"></i><div class="head"><div class="hop"><div class="body"><span>${p.id}</span></div></div></div>`;
-      pins.appendChild(pin);
-    } else if (om) {
-      pin = document.createElement("button");
-      pin.className = "offmap";
-      pin.style.top = om.top + "px";
-      pin.innerHTML = `${ic("left")}<em>${p.id}</em><span><b></b><br><small></small></span>`;
-      pin.querySelector("b").textContent = p[lang].name;
-      pin.querySelector("small").textContent = t("offmapKm").replace("{km}", om.km);
-      off.appendChild(pin);
-    }
-    if (pin) pin.addEventListener("click", () => openDetail({ kind: "place", data: p }));
+  const list = $("mapList"), off = $("offmaps");
+  $("pins").innerHTML = ""; list.innerHTML = ""; off.innerHTML = "";
+  $("mapBadge").innerHTML = ico("compass") + `<span>${esc(t("explorer"))}</span>`;
+  const head = document.createElement("div");
+  head.className = "ltitle";
+  head.textContent = t("destCount").replace("{n}", PLACES.length);
+  list.appendChild(head);
+  PLACES.forEach((p) => {
     const row = document.createElement("button");
-    row.innerHTML = `<em>${p.id}</em><span></span>`;
-    row.lastChild.textContent = p[lang].name;
-    row.addEventListener("pointerenter", () => { pin && pin.classList.add("on"); row.classList.add("on"); });
-    row.addEventListener("pointerleave", () => { pin && pin.classList.remove("on"); row.classList.remove("on"); });
+    row.dataset.place = p.id;
+    row.innerHTML = `<span class="thumb">${thumbHTML(p)}</span><span class="rowtext"><b></b><small></small></span><span class="rowarrow">${ic("right")}</span>`;
+    row.querySelector("b").textContent = p[lang].name;
+    row.querySelector("small").textContent = catName(p);
     row.addEventListener("click", () => openDetail({ kind: "place", data: p }));
     list.appendChild(row);
+    const om = MAP_OFFMAP[p.id];
+    if (om) {
+      const b = document.createElement("button");
+      b.className = "offmap photo";
+      b.dataset.place = p.id;
+      b.style.top = om.top + "px";
+      b.innerHTML = `${ic("left")}<span class="thumb">${thumbHTML(p)}</span><span><b></b><br><small></small></span>`;
+      b.querySelector("b").textContent = p[lang].name;
+      b.querySelector("small").textContent = t("offmapKm").replace("{km}", om.km);
+      b.addEventListener("click", () => openDetail({ kind: "place", data: p }));
+      off.appendChild(b);
+      linkHover(b, row);
+    }
+  });
+  requestAnimationFrame(() => requestAnimationFrame(placePhotoPins));
+}
+function linkHover(a, b) {
+  const hi = (on) => { a.classList.toggle("on", on); b.classList.toggle("on", on); };
+  [a, b].forEach((el) => { el.addEventListener("pointerenter", () => hi(true)); el.addEventListener("pointerleave", () => hi(false)); });
+}
+function placePhotoPins() {
+  if (screen !== "map") return;
+  const card = document.querySelector("#map .mapcard"), terrain = card.querySelector(".terrain"), layer = $("ppLayer");
+  const cb = card.getBoundingClientRect(), tb = terrain.getBoundingClientRect();
+  if (!cb.width || !cb.height) return;
+  layer.innerHTML = "";
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("class", "leads"); svg.setAttribute("viewBox", `0 0 ${cb.width} ${cb.height}`); svg.setAttribute("aria-hidden", "true");
+  layer.appendChild(svg);
+  const box = (el) => { const r = el.getBoundingClientRect(); return { x: r.left - cb.left, y: r.top - cb.top, w: r.width, h: r.height }; };
+  const used = [box($("mapBadge")), box(card.querySelector(".mapnote"))];
+  card.querySelectorAll(".offmap").forEach((el) => used.push(box(el)));
+  const probe = document.createElement("button"); probe.className = "ppin"; probe.style.visibility = "hidden"; layer.appendChild(probe);
+  const w = probe.offsetWidth, h = probe.offsetHeight; probe.remove();
+  const pad = 6, hit = (a, b) => a.x < b.x + b.w + pad && a.x + a.w + pad > b.x && a.y < b.y + b.h + pad && a.y + a.h + pad > b.y;
+  const B = MAP_BOUNDS;
+  const pts = PLACES.filter((p) => MAP_PINS[p.id]).map((p) => {
+    const [lat, lon] = MAP_PINS[p.id];
+    return { p, x: tb.left - cb.left + (lon - B.w) / (B.e - B.w) * tb.width, y: tb.top - cb.top + (B.n - lat) / (B.n - B.s) * tb.height };
+  }).sort((a, b) => a.y - b.y);
+  const line = (attrs) => { const e = document.createElementNS(NS, attrs.r ? "circle" : "line"); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); svg.appendChild(e); };
+  pts.forEach(({ p, x, y }, i) => {
+    let best = null;
+    for (let r = Math.max(30, h * .8); r <= 300 && !best; r += 10) {
+      for (let a = 0; a < 16; a++) {
+        const th = -Math.PI / 2 + a * Math.PI / 8, X = x + Math.cos(th) * r - w / 2, Y = y + Math.sin(th) * r - h / 2;
+        if (X < 6 || Y < 6 || X + w > cb.width - 6 || Y + h > cb.height - 6) continue;
+        const rect = { x: X, y: Y, w, h };
+        if (used.some((u) => hit(rect, u)) || pts.some((q) => hit(rect, { x: q.x - 3, y: q.y - 3, w: 6, h: 6 }))) continue;
+        const sc = r + Math.abs(Math.sin(th)) * 3 + (Math.sin(th) > 0 ? 4 : 0);
+        if (!best || sc < best.sc) best = { ...rect, sc };
+      }
+    }
+    const z = best || { x: Math.max(6, Math.min(cb.width - w - 6, x - w / 2)), y: Math.max(6, Math.min(cb.height - h - 6, y - h - 10)), w, h };
+    used.push(z);
+    const cx = Math.max(z.x, Math.min(x, z.x + w)), cy = Math.max(z.y, Math.min(y, z.y + h));
+    line({ x1: x, y1: y, x2: cx, y2: cy, stroke: "#123e60", "stroke-width": 4, "stroke-linecap": "round", opacity: .6 });
+    line({ x1: x, y1: y, x2: cx, y2: cy, stroke: "#f7fbff", "stroke-width": 2, "stroke-linecap": "round" });
+    line({ cx: x, cy: y, r: 4, fill: "#f7fbff", stroke: "#1479ab", "stroke-width": 2 });
+    const b = document.createElement("button");
+    b.className = "ppin";
+    b.dataset.place = p.id;
+    b.style.left = z.x + "px"; b.style.top = z.y + "px";
+    b.style.setProperty("--d", (.1 + i * .04) + "s");
+    b.setAttribute("aria-label", num2(p.id) + " " + p[lang].name);
+    b.innerHTML = thumbHTML(p);
+    b.addEventListener("click", () => openDetail({ kind: "place", data: p }));
+    layer.appendChild(b);
+    const row = $("mapList").querySelector(`[data-place="${p.id}"]`);
+    if (row) linkHover(b, row);
   });
 }
+let ppTimer = null;
+window.addEventListener("resize", () => { clearTimeout(ppTimer); ppTimer = setTimeout(placePhotoPins, 80); });
 
 // ---------- ข้อมูลเกาะ ----------
 function renderInfo() {
@@ -1452,7 +1586,7 @@ document.addEventListener("visibilitychange", () => {
   document.body.classList.toggle("paused", document.hidden); // หยุดแอนิเมชันตกแต่งตอนหน้าถูกซ่อน
   if (document.visibilityState === "visible") keepAwake();
 });
-$("bootBtn").addEventListener("click", async () => { unlockAudio(); keepAwake(); await startCamera(); goAttract(); });
+$("bootBtn").addEventListener("click", () => { unlockAudio(); keepAwake(); goAttract(); startCamera(); });
 
 // ---------- เสียง: พูดด้วยเสียงที่มีในตัว iPad (ไม่ต้องต่อเน็ต) และเสียงกดปุ่มที่สร้างในเครื่อง ----------
 const synth = window.speechSynthesis || null;
