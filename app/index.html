@@ -1704,7 +1704,7 @@ function startKiosk() {
   startCamera(); // ขอกล้องเบื้องหลัง: อนุญาต ปฏิเสธ หรือยังไม่ตอบ หน้าเว็บก็ใช้ต่อได้
 }
 document.addEventListener("pointerdown", startKiosk, { capture: true, once: false });
-$("bootBtn").addEventListener("click", () => { startKiosk(); go("home"); });
+$("bootBtn").addEventListener("click", () => { startKiosk(); goAttract(); });
 
 // ---------- เสียง: พูดด้วยเสียงที่มีในตัว iPad (ไม่ต้องต่อเน็ต) และเสียงกดปุ่มที่สร้างในเครื่อง ----------
 const synth = window.speechSynthesis || null;
@@ -1936,7 +1936,7 @@ document.addEventListener("dblclick", (e) => e.preventDefault());
 document.addEventListener("contextmenu", (e) => e.preventDefault());
 window.addEventListener("resize", () => document.querySelectorAll("[data-nav]").forEach(placePill));
 
-// เปิดเว็บ/รีเฟรช: ขึ้นหน้าเริ่มระบบตู้ กดแล้วเข้าหน้าหลัก (?demo ข้ามไปหน้าหลักเลย)
+// เปิดเว็บ/รีเฟรช: หน้าเริ่มระบบตู้ → หน้าพัก (แตะแล้วเข้าหน้าหลัก) ส่วน ?demo ข้ามไปหน้าหลักเลย
 if (/[?&]demo/.test(location.search)) go("home", true);
 
 // เก็บไฟล์ไว้ในเครื่อง ให้ตู้ทำงานต่อได้แม้เน็ตหลุด
