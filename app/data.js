@@ -12,10 +12,22 @@ const CATEGORIES = [
 // รูปการ์ดหมวด "กิจกรรม" บนหน้าหลัก
 const ACTIVITY_ART = "ui/categories/activities.webp";
 
-// สถานที่แนะนำบนหน้าหลัก (ใส่ id ของสถานที่ที่ต้องการ 1 แห่ง)
-const FEATURED_ID = 10;
-// การ์ดสถานที่แนะนำบนหน้าหลัก (ใบแรกคือ FEATURED_ID เสมอ แสดงสูงสุด 4 ใบ) เปลี่ยนเลขได้ตาม id ใน PLACES
-const HOME_PICKS = [7, 1, 5, 12];
+// สถานที่แนะนำบนหน้าหลัก 4 แห่ง
+// 1) ถ้าตู้มีสถิติเปิดหน้ารายละเอียดใน 30 วันล่าสุดพอ (รวมอย่างน้อย RANK_MIN_VIEWS ครั้ง และอย่างน้อย 4 สถานที่) จะเรียงตามสถิติจริง
+// 2) ถ้าไม่พอ ใช้รายการตามฤดูกาลด้านล่าง (เจ้าหน้าที่เปลี่ยนเป็นรายการที่กรอกเองได้ในหน้าตั้งค่า)
+const RANK_MIN_VIEWS = 10;
+const SEASONAL_PICKS = {
+  source: "Met Office (UK) Thailand holiday weather: Gulf coast incl. Ko Samui, rain Oct–Jan, heaviest in Nov",
+  short: "Met Office (UK)",
+  sourceUrl: "https://weather.metoffice.gov.uk/travel/holiday-weather/asia/thailand",
+  updated: "2026-12-28",
+  seasons: [
+    { months: [10, 11, 12, 1], ids: [5, 7, 8, 10],
+      th: "ช่วงมรสุม ฝนชุก น้ำตกสวย วัดเที่ยวได้แม้ฝนตก", en: "Rainy season: waterfalls at their best, temples rain or shine" },
+    { months: [2, 3, 4, 5, 6, 7, 8, 9], ids: [1, 12, 9, 7],
+      th: "ช่วงฝนน้อย ทะเลสงบ เหมาะกับชายหาด เกาะ และจุดชมวิว", en: "Drier months: calm sea for beaches, islands, viewpoints" },
+  ],
+};
 
 const PLACES = [
   {
