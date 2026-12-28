@@ -387,6 +387,10 @@
   .savebtn { align-self: flex-end; min-height: 52px; font-size: 18px; padding: 0 34px; border-radius: 30px; background: var(--btn); color: #fff; font-weight: 600; }
   .opt .row2 { display: flex; gap: 10px; align-items: center; }
   .testbtn { min-height: 44px; font-size: 16px; padding: 0 18px; border-radius: 12px; background: var(--tint); color: var(--blue); font-weight: 600; }
+  .closedgrid { display: grid; grid-template-columns: repeat(6, 46px); gap: 6px; justify-content: flex-end; }
+  .closedgrid button { min-width: 44px; min-height: 40px; border-radius: 10px; background: var(--tint); color: var(--navy); font-weight: 600; font-size: 15px; }
+  .closedgrid button.on { background: #d9533f; color: #fff; }
+  .opt input[type=date] { font: inherit; font-size: 17px; min-height: 44px; padding: 6px 10px; border: 1px solid #c9d5df; border-radius: 10px; color: var(--navy); }
   .opthead { font-size: 15px; font-weight: 600; color: var(--muted); margin: 10px 4px 0; letter-spacing: .5px; }
 
   /* ---------- หน้าแนะนำเต็มจอ (ขึ้นหลังแตะเริ่ม) ---------- */
@@ -438,8 +442,11 @@
   /* ---------- Discover UI v2: การ์ดแนะนำเรียงลำดับ + หมุดรูปบนแผนที่ ---------- */
   :root { --gold: #F7D89A; }
   .label.trend { gap: 10px; }
+  .opts > * { flex-shrink: 0; }
+  .label.trend .trendtitle { white-space: nowrap; flex: none; }
   .trendtitle { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 700; color: var(--navy); padding: 4px 14px 4px 5px; background: rgba(247,251,255,.94); border-radius: 999px; box-shadow: var(--sh-1); }
   .trendtitle .ico { width: 30px; height: 30px; }
+  .trendnote { font-size: 12.5px; color: var(--navy); background: rgba(247,251,255,.82); padding: 3px 10px; border-radius: 999px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
   .picks { grid-template-columns: 1.28fr repeat(3, 1fr); gap: 12px; }
   .picks .tile { border: 2px solid rgba(255,255,255,.9); border-radius: 20px; }
   .picks .tile.top { border-color: var(--gold); box-shadow: 0 2px 0 1px #fff2ce, var(--sh-2); }
@@ -465,6 +472,9 @@
   .ppin img, .thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; display: block; }
   .num2 { position: absolute; top: -6px; left: -6px; width: 25px; height: 25px; display: grid; place-items: center; border-radius: 50%; background: #173e65; border: 2px solid #fff;
     color: #fff; font-size: 11px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; box-shadow: 0 2px 5px rgba(6,37,59,.27); }
+  .ppin::before { content: ""; position: absolute; inset: min(0px, calc((var(--ph) - 48px) / 2)) min(0px, calc((var(--pw) - 48px) / 2)); }
+  .ppin.bump { animation: pinbump .22s cubic-bezier(.3,1.6,.5,1); z-index: 11; }
+  @keyframes pinbump { 0% { transform: scale(1); } 45% { transform: translateY(-6px) scale(1.14); } 100% { transform: translateY(-3px) scale(1.06); } }
   .ppin.on, .ppin:active, .ppin:focus-visible { outline: 2px solid #ffe19c; outline-offset: 2px; z-index: 10; transform: translateY(-3px); box-shadow: 0 7px 14px rgba(7,43,71,.63); }
   .mapbadge { position: absolute; z-index: 5; top: 12px; right: 14px; display: flex; align-items: center; gap: 6px; background: #fffef2; color: var(--navy); border-radius: 14px;
     font-weight: 600; font-size: 12.5px; padding: 5px 12px 5px 5px; box-shadow: var(--sh-2); pointer-events: none; }
@@ -490,7 +500,8 @@
     .picks { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 185px; }
     .picks .tile .cap { padding: 24px 38px 10px 10px; }
     .picks .tile .cap b { font-size: 15.5px; }
-    .trendtitle { font-size: 14px; } .trendtitle .ico { width: 24px; height: 24px; }
+    .trendtitle { font-size: 14px; flex: none; } .trendtitle .ico { width: 24px; height: 24px; }
+    .trendnote { font-size: 10.5px; }
     .rank { left: 8px; top: 8px; padding: 3px 7px; } .rank strong { font-size: 17px; }
     .mapcard .terrain { top: calc(50% + 10px); }
     .ppin { --pw: 46px; --ph: 38px; border-radius: 9px; }
@@ -693,6 +704,15 @@
     .qrbig { width: min(260px, 70vw); height: min(260px, 70vw); padding: 10px; }
   }
 
+  /* iPad แนวตั้ง: แผนที่ไม่ล้นกรอบ การ์ดหมวดไม่ตัดคำ */
+  @media (min-width: 761px) and (orientation: portrait) {
+    .mapcard { container-type: size; }
+    .mapcard .terrain { height: auto; width: min(92cqw, calc((100cqh - 120px) * 1447 / 1800)); top: calc(50% + 18px); }
+    .tile.illu .cap { padding: 8px 8px; gap: 5px; }
+    .tile.illu .cap .ico { width: 28px; height: 28px; }
+    .tile.illu .cap b { font-size: 15px; white-space: nowrap; }
+    #attract button { white-space: nowrap; }
+  }
   /* ฉบับร่างให้ลูกค้าดู: ซ่อนหุ่น */
   body.draft .bot { display: none !important; }
   /* หน้าถูกซ่อน: หยุดแอนิเมชัน */
@@ -703,7 +723,7 @@
   }
 </style>
 </head>
-<body data-screen="boot">
+<body data-screen="home">
 
 <!-- ฉากหลังร่วมทุกหน้า: ทะเลสมุย + ของตกแต่ง + คลื่น 3 ชั้น (ตกแต่งอย่างเดียว อยู่หลังปุ่มทุกชิ้น) -->
 <div class="scene" id="scene" aria-hidden="true">
@@ -724,7 +744,7 @@
 </div>
 
 
-<section id="boot" class="screen on">
+<section id="boot" class="screen">
   <div class="bootcard glass">
     <img class="logo" src="ui/brand/samui-gateway-logo.webp" alt="Samui Gateway">
     <h1 class="sitename">ประตูประสบการณ์การท่องเที่ยวเกาะสมุย</h1>
@@ -777,7 +797,7 @@
   </div>
 </section>
 
-<section id="home" class="screen">
+<section id="home" class="screen on">
   <header class="topbar glass">
     <div class="brand" data-hold><img class="mark" src="ui/brand/samui-gateway-mark.webp" alt=""><div><b>ประตูประสบการณ์การท่องเที่ยวเกาะสมุย</b><small>KOH SAMUI TRAVEL EXPERIENCE GATEWAY</small></div></div>
     <div class="spacer"></div>
@@ -790,7 +810,7 @@
     </div>
     <div class="label"><span data-t="pickCat"></span></div>
     <div class="cats" id="cats"></div>
-    <div class="label trend"><span class="trendtitle" id="trendTitle"></span></div>
+    <div class="label trend"><span class="trendtitle" id="trendTitle"></span><span class="trendnote" id="trendNote"></span></div>
     <div class="picks" id="picks"></div>
   </div>
   <nav class="dock glass" data-nav></nav>
@@ -885,6 +905,14 @@
       <select id="sGreetMode"><option value="both">ไทย แล้วต่อด้วยอังกฤษ</option><option value="th">ไทยอย่างเดียว</option><option value="en">อังกฤษอย่างเดียว</option></select></div>
     <div class="opt"><div>เสียงผู้พูด (ไทย)<small>รายชื่อมาจากเสียงที่มีใน iPad</small></div><div class="row2"><select id="sVoiceTh"></select><button class="testbtn" data-test="th">ทดสอบ</button></div></div>
     <div class="opt"><div>เสียงผู้พูด (อังกฤษ)</div><div class="row2"><select id="sVoiceEn"></select><button class="testbtn" data-test="en">ทดสอบ</button></div></div>
+    <div class="opthead">สถานที่แนะนำบนหน้าหลัก</div>
+    <div class="opt"><div>วิธีจัดอันดับ<small id="sRankInfo">อัตโนมัติ: ใช้สถิติในตู้ 30 วัน ถ้ายังน้อยจะใช้รายการตามฤดูกาล</small></div>
+      <select id="sRankMode"><option value="auto">อัตโนมัติ (สถิติในตู้ → ฤดูกาล)</option><option value="season">ตามฤดูกาลเท่านั้น</option><option value="staff">ตามที่เจ้าหน้าที่กรอก</option></select></div>
+    <div class="opt"><div>อันดับที่เจ้าหน้าที่กรอก<small>เลขสถานที่ 1–12 เรียงจากอันดับ 1 เช่น 1, 7, 5, 9</small></div><input type="text" id="sStaffIds" size="16"></div>
+    <div class="opt"><div>ที่มาของอันดับ<small>เช่น ชื่อหน่วยงานหรือรายงานที่ใช้</small></div><input type="text" id="sStaffSrc" size="24"></div>
+    <div class="opt"><div>วันที่อัปเดตข้อมูล</div><input type="date" id="sStaffDate"></div>
+    <div class="opt"><div>ปิดชั่วคราว (ไม่แสดงในสถานที่แนะนำ)<small>แตะเพื่อเลือก สีแดง = ปิด</small></div><div class="closedgrid" id="sClosed"></div></div>
+    <div class="opt"><div>สถิติในตู้ 30 วันล่าสุด<small id="sStats"></small></div><button class="testbtn" id="sClearStats">ล้างสถิติ</button></div>
     <div class="opthead">ความปลอดภัย</div>
     <div class="opt"><div>เปลี่ยนรหัส PIN<small>ตัวเลข 4 หลัก เว้นว่างไว้ถ้าไม่เปลี่ยน</small></div><input type="text" id="sPin" inputmode="numeric" maxlength="4" size="6"></div>
     <div class="camtest">
@@ -1006,7 +1034,7 @@ function ico(name, fx, extra) {
 
 const TEXT = {
   th: { tap: "แตะเพื่อเริ่มต้น", kicker: "ประตูประสบการณ์การท่องเที่ยว", heroTitle: "เกาะสมุย", heroSub: "ยินดีต้อนรับ แตะหน้าจอเพื่อดูที่เที่ยวและกิจกรรม",
-        pickCat: "เลือกหมวดหมู่", featured: "สถานที่แนะนำ", picksLabel: "แนะนำช่วงนี้", topPick: "แนะนำ", explorer: "สำรวจรอบเกาะ", destCount: "{n} จุดหมายบนแผนที่", goHome: "หน้าหลัก", see: "ดูรายละเอียด", back: "กลับ",
+        pickCat: "เลือกหมวดหมู่", featured: "สถานที่แนะนำ", picksLabel: "แนะนำช่วงนี้", rankStats: "ยอดนิยมในตู้นี้ · 30 วันล่าสุด", rankSeason: "แนะนำตามฤดูกาล", rankStaff: "แนะนำโดยเจ้าหน้าที่", srcLbl: "ที่มา", updLbl: "อัปเดต", topPick: "แนะนำ", explorer: "สำรวจรอบเกาะ", destCount: "{n} จุดหมายบนแผนที่", goHome: "หน้าหลัก", see: "ดูรายละเอียด", back: "กลับ",
         hello: "สวัสดีค่ะ! น้องสมุยเกตเวย์", helloLine: "อยากไปเที่ยวแบบไหน เลือกหมวดได้เลยค่ะ",
         activities: "กิจกรรม", activityTab: "กิจกรรมแนะนำ", items: "รายการ", places: "แห่ง",
         best: "ช่วงเวลาที่เหมาะ", tip: "คำแนะนำ", nophoto: "รอรูปจริง", introAll: "ดูที่เที่ยวทั้งหมด", scan: "สแกนนำทาง", backLong: "ย้อนกลับ", close: "ปิด", replay: "ฟังอีกครั้ง", stop: "หยุดเสียง",
@@ -1014,7 +1042,7 @@ const TEXT = {
         nav: ["หน้าหลัก", "แผนที่", "กิจกรรม", "ข้อมูลเกาะ", "ตั้งค่า"],
         credits: "เครดิตภาพ", photoBy: "ภาพโดย", mapTitle: "แผนที่เกาะสมุย", mapNote: "ภูมิประเทศจริงจากข้อมูลความสูง Copernicus DEM · แตะหมุดเพื่อดูรายละเอียด", offmapKm: "ห่างไปราว {km} กม.", mapCredit: "แผนที่ภูมิประเทศ", infoTitle: "ข้อมูลเกาะสมุย" },
   en: { tap: "Tap to begin", kicker: "TRAVEL EXPERIENCE GATEWAY", heroTitle: "Koh Samui", heroSub: "Tap the screen to explore places and things to do.",
-        pickCat: "Choose a category", featured: "Recommended", picksLabel: "Explore what's hot", topPick: "TOP PICK", explorer: "ISLAND EXPLORER", destCount: "{n} destinations", goHome: "Home", see: "View details", back: "Back",
+        pickCat: "Choose a category", featured: "Recommended", picksLabel: "Explore what's hot", rankStats: "Most viewed on this kiosk · last 30 days", rankSeason: "Seasonal picks", rankStaff: "Staff picks", srcLbl: "Source", updLbl: "Updated", topPick: "TOP PICK", explorer: "ISLAND EXPLORER", destCount: "{n} destinations", goHome: "Home", see: "View details", back: "Back",
         hello: "Hello! I'm Samui Gateway", helloLine: "Where would you like to go? Pick a category.",
         activities: "Activities", activityTab: "Things to do", items: "items", places: "places",
         best: "Best time to visit", tip: "Tip", nophoto: "Photo coming", introAll: "Explore all places", scan: "Scan for directions", backLong: "Back", close: "Close", replay: "Listen again", stop: "Stop",
@@ -1035,7 +1063,7 @@ const INFO = [
     en: ["Emergency numbers", "Tourist Police 1155 · Medical emergency 1669 · Police 191"] },
 ];
 
-const DEFAULTS = { lang: "th", greet: true, sens: 5, cool: 30, idle: 60, pin: "1234",
+const DEFAULTS = { rankMode: "auto", staffIds: "", staffSrc: "", staffDate: "", closed: [], lang: "th", greet: true, sens: 5, cool: 30, idle: 60, pin: "1234",
   voice: true, sfx: true, vol: 1, rate: 1, voiceTh: "", voiceEn: "", greetMode: "both",
   msgTh: "สวัสดีค่ะ ยินดีต้อนรับสู่เกาะสมุย", msgEn: "Hello! Welcome to Koh Samui" };
 const STORE_KEY = "samuiKioskSettingsApp";
@@ -1051,7 +1079,7 @@ function loadSettings() {
 function saveSettings() { localStorage.setItem(STORE_KEY, JSON.stringify(settings)); }
 
 let lang = settings.lang;
-let screen = "boot";
+let screen = "home";
 let listMode = { type: "cat", id: "sea" };
 let detailItem = null;
 let prevScreen = "home";
@@ -1097,6 +1125,7 @@ function go(name, instant) {
   setTimeout(() => { old.classList.remove("leave"); swap(name); swapping = false; }, 260);
 }
 function swap(name) {
+  if (name === "home" && screen !== "home") rankCache = null;
   if (["home", "list", "map", "info"].includes(screen)) prevScreen = screen;
   if (screen === "intro") prevScreen = "home";
   screen = name;
@@ -1219,7 +1248,6 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 
 function renderHome() {
   $("helloTitle").textContent = t("hello");
-  $("trendTitle").innerHTML = ico("star") + `<span>${esc(t("picksLabel"))}</span>`;
   typeLine($("helloLine"), t("helloLine"));
   botDo("wave", 2200);
   const cats = $("cats");
@@ -1233,16 +1261,19 @@ function renderHome() {
       onClick: () => { listMode = c.id === "act" ? { type: "act" } : { type: "cat", id: c.id }; go("list"); sayLater([catLine(c.id, c.label)]); },
     }));
   });
-  // สถานที่แนะนำหลายการ์ด: ใบแรกคือสถานที่แนะนำของลูกค้า (FEATURED_ID) ที่เหลือแก้ได้ใน HOME_PICKS (data.js)
+  // สถานที่แนะนำ 4 แห่งจากอันดับชุดเดียวกับหน้าแนะนำ (สถิติในตู้ 30 วัน / ฤดูกาล / เจ้าหน้าที่)
+  const rk = ranking();
+  $("trendTitle").innerHTML = ico("star") + `<span>${esc(t(rk.kind === "stats" ? "rankStats" : rk.kind === "staff" ? "rankStaff" : "rankSeason"))}</span>`;
+  $("trendNote").textContent = rk.kind === "stats" ? "" : [rk.note, rk.source && `${t("srcLbl")}: ${rk.source}`, rk.updated && `${t("updLbl")} ${fmtDate(rk.updated)}`].filter(Boolean).join(" · ");
+  $("trendNote").style.display = $("trendNote").textContent ? "" : "none";
   const picks = $("picks");
   picks.innerHTML = "";
-  const ids = [FEATURED_ID, ...HOME_PICKS.filter((id) => id !== FEATURED_ID)].slice(0, 4);
-  ids.map((id) => PLACES.find((x) => x.id === id)).filter(Boolean).forEach((p, i) => {
+  rk.ids.map((id) => PLACES.find((x) => x.id === id)).filter(Boolean).forEach((p, i) => {
     const cat = CATEGORIES.find((c) => c.id === p.cats[0]);
     const el = tile({
       img: p.img, pos: p.pos, icon: p.cats[0], delay: .25 + i * .05,
       cap: `<b>${esc(p[lang].name)}</b><small>${esc(cat ? cat[lang] : "")}</small>`,
-      onClick: () => openDetail({ kind: "place", data: p }),
+      onClick: () => { if (i === 0) { countView(p.id); go("intro"); } else openDetail({ kind: "place", data: p }); },
     });
     if (i === 0) el.classList.add("top");
     el.insertAdjacentHTML("beforeend", `<span class="rank"><strong>${String(i + 1).padStart(2, "0")}</strong>${i === 0 ? esc(t("topPick")) : ""}</span><span class="cardarrow" aria-hidden="true">${ic("right")}</span>`);
@@ -1250,8 +1281,68 @@ function renderHome() {
   });
 }
 
+
+// ---------- อันดับสถานที่แนะนำ: สถิติเปิดหน้ารายละเอียดในตู้นี้ 30 วันล่าสุด (เก็บแค่ id วันที่ และจำนวนครั้ง) ----------
+const VIEWS_KEY = "samuiKioskViews", DAY_MS = 864e5, COUNT_GAP_MS = 60e3;
+const dayKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const nowDate = () => new Date(Date.now() + (window.__clockShift || 0));
+function loadViews() { try { const v = JSON.parse(localStorage.getItem(VIEWS_KEY) || "{}"); return v && typeof v === "object" ? v : {}; } catch { return {}; } }
+function recentViews() {
+  const cut = dayKey(new Date(nowDate() - 29 * DAY_MS)), v = loadViews();
+  Object.keys(v).forEach((k) => { if (k < cut) delete v[k]; });
+  return v;
+}
+let lastCount = { id: null, at: 0 };
+function countView(id) {
+  const now = Date.now();
+  if (lastCount.id === id && now - lastCount.at < COUNT_GAP_MS) return; // กดซ้ำติด ๆ กันนับครั้งเดียว
+  lastCount = { id, at: now };
+  const v = recentViews(), k = dayKey(nowDate());
+  v[k] = v[k] || {};
+  v[k][id] = (v[k][id] || 0) + 1;
+  try { localStorage.setItem(VIEWS_KEY, JSON.stringify(v)); } catch { /* ที่เก็บเต็ม: ข้าม */ }
+}
+function viewTotals() {
+  const tot = {};
+  Object.values(recentViews()).forEach((day) => Object.entries(day).forEach(([id, n]) => { tot[id] = (tot[id] || 0) + (Number(n) || 0); }));
+  return tot;
+}
+function computeRanking() {
+  const closed = new Set(settings.closed || []);
+  const usable = (id) => !closed.has(id) && PLACES.some((p) => p.id === id);
+  const fill = (ids, extra) => {
+    const out = [];
+    [...ids, ...extra, ...PLACES.map((p) => p.id)].forEach((id) => { if (usable(id) && !out.includes(id) && out.length < 4) out.push(id); });
+    return out;
+  };
+  if (settings.rankMode === "staff") {
+    const ids = String(settings.staffIds || "").split(/[^0-9]+/).map(Number).filter(usable);
+    if (ids.length) return { kind: "staff", ids: fill(ids, []), source: settings.staffSrc || "", updated: settings.staffDate || "" };
+  }
+  if (settings.rankMode !== "season") {
+    const tot = viewTotals(), sum = Object.values(tot).reduce((a, b) => a + b, 0);
+    const ids = Object.keys(tot).map(Number).filter(usable).sort((a, b) => tot[b] - tot[a] || a - b);
+    if (sum >= RANK_MIN_VIEWS && ids.length >= 4) return { kind: "stats", ids: ids.slice(0, 4) };
+  }
+  const m = nowDate().getMonth() + 1, S = SEASONAL_PICKS;
+  const season = S.seasons.find((x) => x.months.includes(m)) || S.seasons[0];
+  const others = S.seasons.filter((x) => x !== season).flatMap((x) => x.ids);
+  return { kind: "season", ids: fill(season.ids, others), note: season[lang], source: S.short, updated: S.updated };
+}
+let rankCache = null;
+function ranking() {
+  const today = dayKey(nowDate());
+  if (!rankCache || rankCache.day !== today) rankCache = { ...computeRanking(), day: today };
+  if (rankCache.kind === "season") rankCache.note = (computeRanking().note || ""); // ข้อความตามภาษาปัจจุบัน ลำดับไม่เปลี่ยน
+  return rankCache;
+}
+
 // ---------- หน้าแนะนำเต็มจอ ----------
-function featuredPlace() { return PLACES.find((x) => x.id === FEATURED_ID) || PLACES[0]; }
+function fmtDate(iso) {
+  const d = new Date(iso + "T12:00:00");
+  return isNaN(d) ? iso : d.toLocaleDateString(lang === "th" ? "th-TH" : "en-GB", { day: "numeric", month: "short", year: "numeric" });
+}
+function featuredPlace() { return PLACES.find((x) => x.id === ranking().ids[0]) || PLACES[0]; }
 let introLead = false;
 function renderIntro() {
   const p = featuredPlace(), tx = p[lang];
@@ -1275,8 +1366,8 @@ function renderIntro() {
   introLead = false;
 }
 $("introSpeak").addEventListener("click", () => { if (isSpeaking) stopSpeak(); else readPlace(featuredPlace()); });
-$("introBack").addEventListener("click", () => goAttract());
-$("iBack2").addEventListener("click", () => goAttract());
+$("introBack").addEventListener("click", () => go("home"));
+$("iBack2").addEventListener("click", () => go("home"));
 $("iAll").addEventListener("click", () => { go("home"); sayTap("home-hello"); });
 $("iQr").addEventListener("click", () => openQr(featuredPlace()));
 
@@ -1338,7 +1429,7 @@ function renderList() {
 
 // ---------- หน้ารายละเอียด ----------
 function mapUrl(q) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); }
-function openDetail(it) { detailItem = it; go("detail"); }
+function openDetail(it) { detailItem = it; if (it.kind === "place") countView(it.data.id); go("detail"); }
 function renderDetail() {
   if (!detailItem) return;
   const d = detailItem.data, tx = d[lang], isAct = detailItem.kind === "act";
@@ -1406,6 +1497,7 @@ function renderMap() {
       b.dataset.place = p.id;
       b.style.top = om.top + "px";
       b.innerHTML = `${ic("left")}<span class="thumb">${thumbHTML(p)}</span><span><b></b><br><small></small></span>`;
+      imgFallback(b, p);
       b.querySelector("b").textContent = p[lang].name;
       b.querySelector("small").textContent = t("offmapKm").replace("{km}", om.km);
       b.addEventListener("click", () => openDetail({ kind: "place", data: p }));
@@ -1413,7 +1505,22 @@ function renderMap() {
       linkHover(b, row);
     }
   });
+  $("mapList").querySelectorAll("[data-place]").forEach((el) => imgFallback(el, PLACES.find((x) => x.id === Number(el.dataset.place))));
   requestAnimationFrame(() => requestAnimationFrame(placePhotoPins));
+}
+// รูปหมุดโหลดไม่ได้: ลองรูปใหญ่ของสถานที่ ถ้ายังไม่ได้ให้เหลือพื้นน้ำเงินกับเลขหมุด
+function imgFallback(root, p) {
+  const im = root && p && root.querySelector(".thumb img, .ppin img, img");
+  if (!im) return;
+  im.addEventListener("error", () => { if (!im.dataset.fb) { im.dataset.fb = 1; im.src = p.img; } else im.remove(); });
+}
+// แตะหมุด: เด้งสั้น ๆ แล้วเปิดหน้ารายละเอียด
+let pinBusy = false;
+function tapPin(b, p) {
+  if (pinBusy) return;
+  pinBusy = true;
+  b.classList.add("bump");
+  setTimeout(() => { pinBusy = false; b.classList.remove("bump"); openDetail({ kind: "place", data: p }); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 220);
 }
 function linkHover(a, b) {
   const hi = (on) => { a.classList.toggle("on", on); b.classList.toggle("on", on); };
@@ -1466,7 +1573,8 @@ function placePhotoPins() {
     b.style.setProperty("--d", (.1 + i * .04) + "s");
     b.setAttribute("aria-label", num2(p.id) + " " + p[lang].name);
     b.innerHTML = thumbHTML(p);
-    b.addEventListener("click", () => openDetail({ kind: "place", data: p }));
+    b.addEventListener("click", () => tapPin(b, p));
+    imgFallback(b, p);
     layer.appendChild(b);
     const row = $("mapList").querySelector(`[data-place="${p.id}"]`);
     if (row) linkHover(b, row);
@@ -1513,17 +1621,19 @@ function resetIdle() {
 }
 function goAttract() { lang = settings.lang; $("qrModal").classList.remove("on"); go("attract"); }
 document.addEventListener("pointerdown", resetIdle, true);
-$("attract").addEventListener("click", () => { $("greetLine").classList.remove("on"); introLead = true; go("intro"); });
+$("attract").addEventListener("click", () => { $("greetLine").classList.remove("on"); go("home"); sayTap("home-hello"); });
 // ทางลัดเข้าหน้าหลักจากหน้าต้อนรับ (ลำดับเดิม แตะ -> หน้าแนะนำ ยังอยู่)
 $("toHome").addEventListener("click", (e) => { e.stopPropagation(); $("greetLine").classList.remove("on"); go("home"); sayTap("home-hello"); });
 
 // ---------- กล้องจับคนผ่าน (ประมวลผลในเครื่อง ไม่บันทึกภาพ) ----------
-let camStream = null, prevFrame = null, hitStreak = 0, lastGreet = 0, motionLevel = 0;
+let camStarted = false, camStream = null, prevFrame = null, hitStreak = 0, lastGreet = 0, motionLevel = 0;
 function motionThreshold() { return 0.16 - (settings.sens - 1) * 0.015; }
 async function startCamera() {
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return false;
   try {
     camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: 320, height: 240 }, audio: false });
+    if (camStarted) return true;
+    camStarted = true;
     const v = $("cam");
     v.srcObject = camStream;
     await v.play();
@@ -1586,7 +1696,15 @@ document.addEventListener("visibilitychange", () => {
   document.body.classList.toggle("paused", document.hidden); // หยุดแอนิเมชันตกแต่งตอนหน้าถูกซ่อน
   if (document.visibilityState === "visible") keepAwake();
 });
-$("bootBtn").addEventListener("click", () => { unlockAudio(); keepAwake(); goAttract(); startCamera(); });
+let started = false;
+function startKiosk() {
+  if (started) return;
+  started = true;
+  unlockAudio(); keepAwake();
+  startCamera(); // ขอกล้องเบื้องหลัง: อนุญาต ปฏิเสธ หรือยังไม่ตอบ หน้าเว็บก็ใช้ต่อได้
+}
+document.addEventListener("pointerdown", startKiosk, { capture: true, once: false });
+$("bootBtn").addEventListener("click", () => { startKiosk(); go("home"); });
 
 // ---------- เสียง: พูดด้วยเสียงที่มีในตัว iPad (ไม่ต้องต่อเน็ต) และเสียงกดปุ่มที่สร้างในเครื่อง ----------
 const synth = window.speechSynthesis || null;
@@ -1757,6 +1875,12 @@ function drawPin(bad) {
   });
   $("pinKeys").appendChild(b);
 });
+function showStats() {
+  const tot = viewTotals(), sum = Object.values(tot).reduce((a, b) => a + b, 0);
+  const top = Object.keys(tot).sort((a, b) => tot[b] - tot[a]).slice(0, 5).map((id) => `${PLACES.find((p) => p.id === Number(id))?.th.name || id} ${tot[id]}`).join(", ");
+  $("sStats").textContent = (sum ? `รวม ${sum} ครั้ง · ${top}` : "ยังไม่มีสถิติ") + ` (ใช้สถิติเมื่อครบ ${RANK_MIN_VIEWS} ครั้งและ 4 สถานที่)`;
+}
+$("sClearStats").addEventListener("click", () => { localStorage.removeItem(VIEWS_KEY); showStats(); });
 function openSettings() {
   $("sLang").value = settings.lang;
   $("sGreet").classList.toggle("on", settings.greet);
@@ -1771,6 +1895,19 @@ function openSettings() {
   $("sVol").value = settings.vol;
   $("sRate").value = String(settings.rate);
   $("sGreetMode").value = settings.greetMode;
+  $("sRankMode").value = settings.rankMode || "auto";
+  $("sStaffIds").value = settings.staffIds || "";
+  $("sStaffSrc").value = settings.staffSrc || "";
+  $("sStaffDate").value = settings.staffDate || "";
+  const cg = $("sClosed"); cg.innerHTML = "";
+  PLACES.forEach((p) => {
+    const b = document.createElement("button");
+    b.textContent = p.id; b.title = p.th.name; b.dataset.id = p.id;
+    b.classList.toggle("on", (settings.closed || []).includes(p.id));
+    b.addEventListener("click", () => b.classList.toggle("on"));
+    cg.appendChild(b);
+  });
+  showStats();
   fillVoiceSelects();
   const pv = $("camPreview");
   if (camStream) { pv.srcObject = camStream; pv.play().catch(() => {}); }
@@ -1786,7 +1923,10 @@ $("saveSet").addEventListener("click", () => {
   settings = { ...settings, lang: $("sLang").value, greet: $("sGreet").classList.contains("on"),
     sens: Number($("sSens").value), cool: Number($("sCool").value), idle: Number($("sIdle").value),
     msgTh: $("sMsgTh").value.trim() || DEFAULTS.msgTh, msgEn: $("sMsgEn").value.trim() || DEFAULTS.msgEn,
-    pin: pin || settings.pin, ...voiceForm() };
+    pin: pin || settings.pin, ...voiceForm(),
+    rankMode: $("sRankMode").value, staffIds: $("sStaffIds").value.trim(), staffSrc: $("sStaffSrc").value.trim(), staffDate: $("sStaffDate").value,
+    closed: [...$("sClosed").querySelectorAll("button.on")].map((b) => Number(b.dataset.id)) };
+  rankCache = null;
   saveSettings();
   goAttract();
 });
@@ -1796,11 +1936,11 @@ document.addEventListener("dblclick", (e) => e.preventDefault());
 document.addEventListener("contextmenu", (e) => e.preventDefault());
 window.addEventListener("resize", () => document.querySelectorAll("[data-nav]").forEach(placePill));
 
-// โหมดตัวอย่างให้ลูกค้าดูบนคอม: ?demo ข้ามหน้าเริ่มระบบ ไปหน้าพักเลย (แตะแล้วเข้าหน้าแนะนำ)
-if (/[?&]demo/.test(location.search)) go("attract", true);
+// เปิดเว็บครั้งแรก/รีเฟรช (รวม ?demo) เข้าหน้าหลักทันที
+go("home", true);
 
 // เก็บไฟล์ไว้ในเครื่อง ให้ตู้ทำงานต่อได้แม้เน็ตหลุด
-if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
 </body>
 </html>

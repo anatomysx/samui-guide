@@ -1,6 +1,6 @@
 // เก็บไฟล์ของตู้ไว้ในเครื่อง iPad เพื่อให้เปิดได้แม้อินเทอร์เน็ตหลุด
 // แก้ไฟล์ใดๆ แล้วให้เปลี่ยนเลขเวอร์ชันนี้ เครื่องจะโหลดชุดใหม่เอง
-const CACHE = "samui-kiosk-v15";
+const CACHE = "samui-kiosk-v16";
 const FILES = [
   "./",
   "index.html",
@@ -176,7 +176,7 @@ self.addEventListener("install", (e) => {
 
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys()
-    .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+    .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k.startsWith(CACHE.replace(/\d+$/, ""))).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
