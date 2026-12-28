@@ -723,7 +723,7 @@
   }
 </style>
 </head>
-<body data-screen="home">
+<body data-screen="boot">
 
 <!-- ฉากหลังร่วมทุกหน้า: ทะเลสมุย + ของตกแต่ง + คลื่น 3 ชั้น (ตกแต่งอย่างเดียว อยู่หลังปุ่มทุกชิ้น) -->
 <div class="scene" id="scene" aria-hidden="true">
@@ -744,7 +744,7 @@
 </div>
 
 
-<section id="boot" class="screen">
+<section id="boot" class="screen on">
   <div class="bootcard glass">
     <img class="logo" src="ui/brand/samui-gateway-logo.webp" alt="Samui Gateway">
     <h1 class="sitename">ประตูประสบการณ์การท่องเที่ยวเกาะสมุย</h1>
@@ -797,7 +797,7 @@
   </div>
 </section>
 
-<section id="home" class="screen on">
+<section id="home" class="screen">
   <header class="topbar glass">
     <div class="brand" data-hold><img class="mark" src="ui/brand/samui-gateway-mark.webp" alt=""><div><b>ประตูประสบการณ์การท่องเที่ยวเกาะสมุย</b><small>KOH SAMUI TRAVEL EXPERIENCE GATEWAY</small></div></div>
     <div class="spacer"></div>
@@ -1079,7 +1079,7 @@ function loadSettings() {
 function saveSettings() { localStorage.setItem(STORE_KEY, JSON.stringify(settings)); }
 
 let lang = settings.lang;
-let screen = "home";
+let screen = "boot";
 let listMode = { type: "cat", id: "sea" };
 let detailItem = null;
 let prevScreen = "home";
@@ -1936,8 +1936,8 @@ document.addEventListener("dblclick", (e) => e.preventDefault());
 document.addEventListener("contextmenu", (e) => e.preventDefault());
 window.addEventListener("resize", () => document.querySelectorAll("[data-nav]").forEach(placePill));
 
-// เปิดเว็บครั้งแรก/รีเฟรช (รวม ?demo) เข้าหน้าหลักทันที
-go("home", true);
+// เปิดเว็บ/รีเฟรช: ขึ้นหน้าเริ่มระบบตู้ กดแล้วเข้าหน้าหลัก (?demo ข้ามไปหน้าหลักเลย)
+if (/[?&]demo/.test(location.search)) go("home", true);
 
 // เก็บไฟล์ไว้ในเครื่อง ให้ตู้ทำงานต่อได้แม้เน็ตหลุด
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(() => {});
